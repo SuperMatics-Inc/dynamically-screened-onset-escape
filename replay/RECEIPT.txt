@@ -1,0 +1,253 @@
+Windows-11-10.0.26200-SP0
+3.12.11 (main, Oct  7 2025, 15:33:03) [MSC v.1944 64 bit (AMD64)]
+numpy=2.2.6 mpmath=1.4.1
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+066cb707dddeb6d0c0440fbb2db8eee3165ea155bca3b009f844c2d6bfa1805a *run.sh
+acfefc36b652af9dd7fe723e14f9c20e0de83ce8c17cebfd4d26b7cd07f21a93 *requirements.txt
+13c61860519e9502f43c215fd541137e5dc663f45ecd68f223a445586ea03cdb *DynJ14/replay.py
+dc74b69d0614079f951761d54283373cb60ddc6026297157d69545ec6331cfe9 *DynJ15/replay.py
+1ccbb7ef2e4894cf6d77eb36ff3d7accc6d7ec3de473bfa7092391fdb2da1d38 *DynJ16/replay.py
+
+DynJ14/replay.py 
+PASS: finite N0 comparator only
+iterations=47 Z0=15709.9691298 R=0.999936158562 d=0.000253238812965 diagonal=1.00018938121
+The finite comparator is not the full N1 model or an onset calculation.
+exit=0; expected=0
+
+DynJ14/replay.py --mutant scaling
+FAIL: fast frequency scaling
+exit=1; expected=1
+
+DynJ14/replay.py --mutant odd
+FAIL: normal odd reflection
+exit=1; expected=1
+
+DynJ14/replay.py --mutant green
+FAIL: exact full-band scalar Green identity
+exit=1; expected=1
+
+DynJ14/replay.py --mutant floor
+FAIL: positive true-width floor
+exit=1; expected=1
+
+DynJ14/replay.py --mutant normal-identity
+FAIL: normal diagonal plus off-diagonal identity
+exit=1; expected=1
+
+DynJ14/replay.py --mutant telescoping
+FAIL: finite difference telescoping
+exit=1; expected=1
+
+DynJ14/replay.py --mutant tail
+FAIL: cubic normalized odd tail
+exit=1; expected=1
+
+DynJ14/replay.py --mutant weighted-residual
+FAIL: finite weighted residual scale
+exit=1; expected=1
+
+DynJ14/replay.py --mutant positive-margin
+FAIL: finite diagonal positive margin
+exit=1; expected=1
+
+DynJ14/replay.py --mutant diagonal-reflection
+FAIL: pairing even reflection
+exit=1; expected=1
+
+DynJ14/replay.py --mutant signed-rayleigh
+FAIL: signed top spectral value
+exit=1; expected=1
+
+DynJ14/replay.py --mutant coulomb-cap
+FAIL: radial bare integral cap
+exit=1; expected=1
+
+DynJ14/replay.py --mutant crossing
+FAIL: finite symmetric crossing endpoints
+exit=1; expected=1
+
+DynJ14/replay.py --mutant holder
+FAIL: Holder potential integrability exponents
+exit=1; expected=1
+
+DynJ15/replay.py 
+PASS: fixed signed strengths and co-scaled J10a kappa, eta
+PASS: finite J10a signed transfer and difference sentinels
+PASS: finite first-transfer asymptotic coefficient sentinel
+PASS: finite Delta_m/F_1 cubic-tail sentinels
+PASS: finite signed normal-row telescoping identity
+PASS: finite signed even-diagonal Rayleigh excess sentinel
+MEASUREMENT ONLY: no normal branch, continuum limit, compactness, or onset crossing was computed.
+exit=0; expected=0
+
+DynJ15/replay.py --mutant kappa
+FAIL: fixed signed strengths and co-scaled J10a kappa, eta
+PASS: finite J10a signed transfer and difference sentinels
+PASS: finite first-transfer asymptotic coefficient sentinel
+PASS: finite Delta_m/F_1 cubic-tail sentinels
+PASS: finite signed normal-row telescoping identity
+PASS: finite signed even-diagonal Rayleigh excess sentinel
+MEASUREMENT ONLY: no normal branch, continuum limit, compactness, or onset crossing was computed.
+exit=1; expected=1
+
+DynJ15/replay.py --mutant dominance
+PASS: fixed signed strengths and co-scaled J10a kappa, eta
+FAIL: finite J10a signed transfer and difference sentinels
+PASS: finite first-transfer asymptotic coefficient sentinel
+PASS: finite Delta_m/F_1 cubic-tail sentinels
+PASS: finite signed normal-row telescoping identity
+PASS: finite signed even-diagonal Rayleigh excess sentinel
+MEASUREMENT ONLY: no normal branch, continuum limit, compactness, or onset crossing was computed.
+exit=1; expected=1
+
+DynJ15/replay.py --mutant scale
+PASS: fixed signed strengths and co-scaled J10a kappa, eta
+PASS: finite J10a signed transfer and difference sentinels
+FAIL: finite first-transfer asymptotic coefficient sentinel
+PASS: finite Delta_m/F_1 cubic-tail sentinels
+PASS: finite signed normal-row telescoping identity
+PASS: finite signed even-diagonal Rayleigh excess sentinel
+MEASUREMENT ONLY: no normal branch, continuum limit, compactness, or onset crossing was computed.
+exit=1; expected=1
+
+DynJ15/replay.py --mutant tail
+PASS: fixed signed strengths and co-scaled J10a kappa, eta
+PASS: finite J10a signed transfer and difference sentinels
+PASS: finite first-transfer asymptotic coefficient sentinel
+FAIL: finite Delta_m/F_1 cubic-tail sentinels
+PASS: finite signed normal-row telescoping identity
+PASS: finite signed even-diagonal Rayleigh excess sentinel
+MEASUREMENT ONLY: no normal branch, continuum limit, compactness, or onset crossing was computed.
+exit=1; expected=1
+
+DynJ15/replay.py --mutant telescoping
+PASS: fixed signed strengths and co-scaled J10a kappa, eta
+PASS: finite J10a signed transfer and difference sentinels
+PASS: finite first-transfer asymptotic coefficient sentinel
+PASS: finite Delta_m/F_1 cubic-tail sentinels
+FAIL: finite signed normal-row telescoping identity
+PASS: finite signed even-diagonal Rayleigh excess sentinel
+MEASUREMENT ONLY: no normal branch, continuum limit, compactness, or onset crossing was computed.
+exit=1; expected=1
+
+DynJ15/replay.py --mutant rayleigh
+PASS: fixed signed strengths and co-scaled J10a kappa, eta
+PASS: finite J10a signed transfer and difference sentinels
+PASS: finite first-transfer asymptotic coefficient sentinel
+PASS: finite Delta_m/F_1 cubic-tail sentinels
+PASS: finite signed normal-row telescoping identity
+FAIL: finite signed even-diagonal Rayleigh excess sentinel
+MEASUREMENT ONLY: no normal branch, continuum limit, compactness, or onset crossing was computed.
+exit=1; expected=1
+
+DynJ16/replay.py 
+PASS: explicit positive net-strength hypothesis
+PASS: finite direct signed-transfer positivity and monotonicity
+PASS: finite positive-envelope majorization sentinels
+PASS: finite actual signed diagonal-floor sentinels
+PASS: finite first-transfer j^2 asymptotic-coefficient sentinel
+PASS: finite signed Delta_m/epsilon cubic-tail sentinels
+PASS: finite signed normal-row telescoping identity
+PASS: finite n=0 signed even-diagonal Rayleigh sentinel
+MEASUREMENT ONLY: no actual normal branch, infinite limit, compactness, or crossing was computed.
+exit=0; expected=0
+
+DynJ16/replay.py --mutant net
+FAIL: explicit positive net-strength hypothesis
+PASS: finite direct signed-transfer positivity and monotonicity
+PASS: finite positive-envelope majorization sentinels
+PASS: finite actual signed diagonal-floor sentinels
+PASS: finite first-transfer j^2 asymptotic-coefficient sentinel
+PASS: finite signed Delta_m/epsilon cubic-tail sentinels
+PASS: finite signed normal-row telescoping identity
+PASS: finite n=0 signed even-diagonal Rayleigh sentinel
+MEASUREMENT ONLY: no actual normal branch, infinite limit, compactness, or crossing was computed.
+exit=1; expected=1
+
+DynJ16/replay.py --mutant monotonicity
+PASS: explicit positive net-strength hypothesis
+FAIL: finite direct signed-transfer positivity and monotonicity
+PASS: finite positive-envelope majorization sentinels
+PASS: finite actual signed diagonal-floor sentinels
+PASS: finite first-transfer j^2 asymptotic-coefficient sentinel
+PASS: finite signed Delta_m/epsilon cubic-tail sentinels
+PASS: finite signed normal-row telescoping identity
+PASS: finite n=0 signed even-diagonal Rayleigh sentinel
+MEASUREMENT ONLY: no actual normal branch, infinite limit, compactness, or crossing was computed.
+exit=1; expected=1
+
+DynJ16/replay.py --mutant envelope
+PASS: explicit positive net-strength hypothesis
+PASS: finite direct signed-transfer positivity and monotonicity
+FAIL: finite positive-envelope majorization sentinels
+PASS: finite actual signed diagonal-floor sentinels
+PASS: finite first-transfer j^2 asymptotic-coefficient sentinel
+PASS: finite signed Delta_m/epsilon cubic-tail sentinels
+PASS: finite signed normal-row telescoping identity
+PASS: finite n=0 signed even-diagonal Rayleigh sentinel
+MEASUREMENT ONLY: no actual normal branch, infinite limit, compactness, or crossing was computed.
+exit=1; expected=1
+
+DynJ16/replay.py --mutant floor
+PASS: explicit positive net-strength hypothesis
+PASS: finite direct signed-transfer positivity and monotonicity
+PASS: finite positive-envelope majorization sentinels
+FAIL: finite actual signed diagonal-floor sentinels
+PASS: finite first-transfer j^2 asymptotic-coefficient sentinel
+PASS: finite signed Delta_m/epsilon cubic-tail sentinels
+PASS: finite signed normal-row telescoping identity
+PASS: finite n=0 signed even-diagonal Rayleigh sentinel
+MEASUREMENT ONLY: no actual normal branch, infinite limit, compactness, or crossing was computed.
+exit=1; expected=1
+
+DynJ16/replay.py --mutant scale
+PASS: explicit positive net-strength hypothesis
+PASS: finite direct signed-transfer positivity and monotonicity
+PASS: finite positive-envelope majorization sentinels
+PASS: finite actual signed diagonal-floor sentinels
+FAIL: finite first-transfer j^2 asymptotic-coefficient sentinel
+PASS: finite signed Delta_m/epsilon cubic-tail sentinels
+PASS: finite signed normal-row telescoping identity
+PASS: finite n=0 signed even-diagonal Rayleigh sentinel
+MEASUREMENT ONLY: no actual normal branch, infinite limit, compactness, or crossing was computed.
+exit=1; expected=1
+
+DynJ16/replay.py --mutant tail
+PASS: explicit positive net-strength hypothesis
+PASS: finite direct signed-transfer positivity and monotonicity
+PASS: finite positive-envelope majorization sentinels
+PASS: finite actual signed diagonal-floor sentinels
+PASS: finite first-transfer j^2 asymptotic-coefficient sentinel
+FAIL: finite signed Delta_m/epsilon cubic-tail sentinels
+PASS: finite signed normal-row telescoping identity
+PASS: finite n=0 signed even-diagonal Rayleigh sentinel
+MEASUREMENT ONLY: no actual normal branch, infinite limit, compactness, or crossing was computed.
+exit=1; expected=1
+
+DynJ16/replay.py --mutant telescope
+PASS: explicit positive net-strength hypothesis
+PASS: finite direct signed-transfer positivity and monotonicity
+PASS: finite positive-envelope majorization sentinels
+PASS: finite actual signed diagonal-floor sentinels
+PASS: finite first-transfer j^2 asymptotic-coefficient sentinel
+PASS: finite signed Delta_m/epsilon cubic-tail sentinels
+FAIL: finite signed normal-row telescoping identity
+PASS: finite n=0 signed even-diagonal Rayleigh sentinel
+MEASUREMENT ONLY: no actual normal branch, infinite limit, compactness, or crossing was computed.
+exit=1; expected=1
+
+DynJ16/replay.py --mutant rayleigh
+PASS: explicit positive net-strength hypothesis
+PASS: finite direct signed-transfer positivity and monotonicity
+PASS: finite positive-envelope majorization sentinels
+PASS: finite actual signed diagonal-floor sentinels
+PASS: finite first-transfer j^2 asymptotic-coefficient sentinel
+PASS: finite signed Delta_m/epsilon cubic-tail sentinels
+PASS: finite signed normal-row telescoping identity
+FAIL: finite n=0 signed even-diagonal Rayleigh sentinel
+MEASUREMENT ONLY: no actual normal branch, infinite limit, compactness, or crossing was computed.
+exit=1; expected=1
+
+PASS: 3 separate baselines and 28 intended mutant failures
+
+runner_exit=0

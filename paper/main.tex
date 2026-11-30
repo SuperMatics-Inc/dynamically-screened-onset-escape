@@ -1,0 +1,829 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\N}{\mathbb{N}_0}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title{Unbounded Linear Onset Escape in a Dynamically Screened Full-Band Eliashberg Model with Fast Phonon Modes}
+\author{Davis Rens\\SuperMatics Inc.\\\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
+\date{30 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We analyze the linearized superconducting onset temperature in an exact continuum full-band Eliashberg model with dynamic Coulomb screening and energy-dependent normal-state widths. We use the free-initialized normal branch: at each temperature we start the normal-state iteration at the noninteracting widths and use its limit when it converges. A bounded-gap onset counts only nonzero solutions of the linearized pairing equation whose gap is uniformly bounded over band energies and Matsubara indices. At fixed coupling strengths and fixed band and plasma parameters, we prove that sending a positive phonon mode to arbitrarily high frequency drives this onset temperature to infinity. We treat three families: a single positive mode, a co-scaled signed pair with uniform transfer dominance, and a growing positive mode with finitely many fixed-frequency negative modes of smaller total strength, where the uniform dominance condition fails. We establish uniqueness of the bounded normal branch under a transfer envelope, high-temperature spread and true-width bounds, and finite Schur ceilings for the fixed spectra covered by the escape theorems. At the test scale, the difference of transfers in the normal equation telescopes and restores weight missing from the normal diagonal. The sum of transfers in the pairing equation then gives a strict Rayleigh excess. Operator continuity and Hardy-Littlewood-Sobolev regularity turn this excess into a bounded-gap onset. Finite numerical checks are separate from the continuum proofs.
+\end{abstract}
+
+\section{Introduction}
+
+With a fixed upper phonon cutoff or a bounded second-moment phonon budget, standard Eliashberg analyses give a finite scale for the linearized onset temperature $T_{\mathrm{lin}}$ in terms of the coupling and characteristic frequency \cite{AllenDynes1975,Carbotte1990}. In the dynamically screened model studied here, motivated by jellium and plasmon-assisted pairing \cite{Takada1978,RietschelSham1983,GrabowskiSham1984}, the Coulomb interaction retains the transfer-independent bare term and the frequency-dependent plasmon correction. The normal-state renormalization $Z_n(x)$ depends on both Matsubara index $n$ and electronic band energy $x$.
+
+\paragraph{Boundary with the spectral-limit preprint.}
+The companion preprint \cite{Companion} fixes the phonon parameters and takes $D\to\infty$ in a specified band family. It identifies the limit of $k_B T_{\mathrm{lin}}/D^2$ through an operator threshold, uniformly over finite positive plasma energies. Here the band and plasma parameters are held fixed and phonon frequencies grow. The result is the absence of a uniform bound on the bounded-gap linear onset across the families below, not an onset asymptotic or a joint large-band and fast-phonon limit. The results concern different mathematical families, not measured transition temperatures.
+
+Here we pose the complementary question with all band and plasma parameters held fixed: does the exact no-fold full-band bounded-gap onset temperature remain uniformly bounded when the total phonon coupling is held fixed (or bounded in absolute sum) while a positive phonon mode frequency $\Omega$ tends to infinity without an upper frequency cap or second-moment constraint?
+
+We prove that the answer is negative on the free-initialized normal branch, with both screened Coulomb folds retained and no finite-band, sparse-frequency, or free-width approximation. The lower bounds below hold for sufficiently large $j$:
+\begin{enumerate}
+\item For a single positive energy-independent phonon mode of fixed strength $\lambda=\Lambda>0$ and growing frequency $\Omega_j=e j^3$ ($e>0$), the actual bounded-gap onset satisfies $k_B T_{\mathrm{lin}}(j)>e j^4\to\infty$ (Theorem~\ref{thm:single-escape}).
+\item For a signed pair consisting of a positive mode ($\lambda_+=1$, $\Omega_+(j)=e j^3$) and a co-scaled negative mode ($-\nu_-=-1/8$, $\Omega_-(j)=2e j^3$), where both the signed strength $S=7/8$, the absolute strength $9/8$, and the uniform transfer-dominance margins $\kappa=1/4$, $\eta=1/2$ are fixed independently of $j$, the bounded-gap onset still satisfies $k_B T_{\mathrm{lin}}(j)>e j^4\to\infty$ (Theorem~\ref{thm:coscaled-escape}).
+\item For a growing positive mode ($\lambda>0$, $\Omega_j=E_* j^3$) combined with finitely many fixed-frequency negative modes ($-\nu_r<0$, $\Xi_r>0$) satisfying $S=\lambda-\sum_r\nu_r>0$, the uniform transfer-dominance condition fails ($\eta\to-\infty$), yet positivity of the transfer at $t\ge t_j=E_* j^4$ yields $k_B T_{\mathrm{lin}}(j)>t_j\to\infty$ (Theorem~\ref{thm:fixed-neg-escape}).
+\end{enumerate}
+
+Each fixed spectrum covered by these conclusions still admits a finite high-temperature Schur ceiling $t_{0,j}<\infty$ (Theorem~\ref{thm:high-t-ceiling}); what fails is uniformity across the growing-frequency family.
+
+The same phonon transfer enters the normal-state and pairing equations with different signs. In the first normal-state row, differences of neighboring transfers recover weight missing from the diagonal. In the pairing equation, the transfers add. This difference allows pairing at arbitrarily high temperatures across a family, even though the onset for each spectrum in the family remains finite.
+
+At temperature energy $t_j\propto j^4$ and frequency $\Omega_j\propto j^3$, the first nonzero transfer $F_1(t_j)$ scales as $j^{-2}$. The true normal width $\omega_0 s_0$ is of order $t_j^2$, so the inverse renormalization $1/s_0$ is $O(j^{-4})$. The absolute variation $M_0-s_0$ of $Z_0$ across band energies is $O(j^{-1})$ and the relative variation $(M_0-s_0)/s_0$ is $O(j^{-5})$. The true-width Coulomb correction to the pairing trial quotient is $O(t_j^{-2})=O(j^{-8})$.
+
+In the $n=0$ normal-state row, the odd-fold coefficients $(F_q-F_{q+1})_{q\ge 1}$ telescope to $F_1$. Since $G_m/G_0\to 1$ at each fixed $m$, dominated convergence restores the weight missing from the normal diagonal, giving $S t_j I_0=1+o(F_1)$. The $n=0$ pairing diagonal carries $F_0+F_1=S+F_1$, giving a Rayleigh quotient $1+F_1/S+o(F_1)>1$ on the $n=0$ trial vector. Compactness, continuity in temperature, the finite Schur ceiling, and Hardy-Littlewood-Sobolev regularity give a bounded-gap eigenfunction at a higher temperature.
+
+All theorems proved here are exact mathematical properties of the stipulated continuum model. They make no claims about real physical materials, experimental measurements, or finite sparse-basis solver discretizations.
+
+\section{Continuum Model and Assumptions}\label{sec:model}
+
+\subsection{Band, plasma, and screening kernels}
+
+Fix finite strictly positive parameters $H,m,k_F,\epsilon_b,E_p,k_{\mathrm{TF}}>0$ in consistent energy-momentum units. Define the Fermi energy, inverse-mass factor, density-of-states scale, and parabolic dispersion momentum by
+\begin{equation}\label{eq:band-params}
+E=\frac{H k_F^2}{2m},\qquad a=\frac{H}{4m},\qquad D=\frac{\sqrt{2m/H}}{k_F},\qquad N(0)=\frac{m k_F}{2\pi^2},
+\end{equation}
+and for $y\in[-E,\infty)$,
+\begin{equation}\label{eq:dos-momentum}
+\rho(y)=D\sqrt{y+E},\qquad p(y)=\sqrt{\frac{2m(y+E)}{H}},\qquad y(p)=\frac{H p^2}{2m}-E.
+\end{equation}
+Notice that $\rho(y)\dd y = \frac{H}{m k_F} p^2\dd p$. For $q>0$, write $u=q/(2k_F)$ and let
+\begin{equation}\label{eq:lindhard}
+L(u)=\frac{1}{2}+\frac{1-u^2}{4u}\log\left|\frac{1+u}{1-u}\right|
+\end{equation}
+be the static Lindhard polarization function, extended continuously by $L(0)=1$ and $L(1)=1/2$.
+For $0<u<1$, the absolutely convergent series
+$\log[(1+u)/(1-u)]=2\sum_{r=0}^\infty u^{2r+1}/(2r+1)$ gives
+\[
+L(u)=1-\sum_{r=1}^\infty\frac{u^{2r}}{(2r-1)(2r+1)}>\frac12 .
+\]
+The inequality is strict since $u^{2r}<1$ and replacing the numerators by $1$ gives a telescoping sum equal to $1/2$. The series gives $L(0)=1$ in the limit.
+For $u>1$ set $v=1/u\in(0,1)$. The same series gives
+\[
+\begin{aligned}
+L(u)
+ &= \frac12-\frac{1-v^2}{2}\sum_{r=0}^\infty\frac{v^{2r}}{2r+1}\\
+ &= \sum_{r=1}^\infty\frac{v^{2r}}{(2r-1)(2r+1)}
+ > \frac{1}{3u^2}.
+\end{aligned}
+\]
+Absolute convergence permits the index shift, and all terms are positive, with first term $1/(3u^2)$. As $u\to 1$ from either side, the product of $1-u^2$ and the logarithm tends to zero, giving $L(1)=1/2$. Hence $L(u)>0$ for all $u\ge 0$, and the plasmon dispersion
+\begin{equation}\label{eq:plasmon-disp}
+\mathcal{E}(q)^2 = E_p^2\left(1+\frac{q^2}{k_{\mathrm{TF}}^2 L(q/(2k_F))}\right)\ge E_p^2>0
+\end{equation}
+is strictly positive for all $q\ge 0$.
+
+For $k,p>0$ with $k\ne p$, the spherically averaged bare Coulomb kernel is
+\begin{equation}\label{eq:bare-A}
+\begin{aligned}A(k,p)&=\frac{2\pi N(0)}{\epsilon_b k p}\log\frac{k+p}{|k-p|}\\
+&=\frac{N(0)}{\epsilon_b}\int_{S^2}\frac{\dd\sigma(\hat p)}{|k\hat e_3-p\hat p|^2},\end{aligned}
+\end{equation}
+Here $\dd\sigma$ is surface-area measure: integrating in the polar cosine $s$ gives $2\pi\int_{-1}^1(k^2+p^2-2kp s)^{-1}\dd s=(2\pi/kp)\log[(k+p)/|k-p|]$. We take the angular limits at $k=0$ or $p=0$ and interpret the logarithmic singularity along $k=p$ almost everywhere. At temperature energy $t=k_B T>0$ and transfer index $l\in\N$, write $\nu_l=2\pi t l$. The dynamical interaction $W(q,i\nu_l)=v(q)[1-E_p^2/(\mathcal{E}(q)^2+\nu_l^2)]$ gives the screened Coulomb transfer $S_l(k,p;t)=A(k,p)-R_l(k,p;t)$, where
+\begin{equation}\label{eq:Rl}
+R_l(k,p;t)=\frac{2\pi N(0)}{\epsilon_b k p}\int_{|k-p|}^{k+p}\frac{1}{q}\frac{E_p^2}{\mathcal{E}(q)^2+\nu_l^2}\dd q.
+\end{equation}
+Since $0<E_p^2/(\mathcal{E}(q)^2+\nu_l^2)\le E_p^2/(E_p^2+\nu_l^2)$, we have
+\begin{equation}\label{eq:Rl-bounds}
+0\le R_l(k,p;t)\le c_l(t) A(k,p),\qquad c_0=1,\qquad c_l(t)=\frac{E_p^2}{E_p^2+(2\pi t l)^2}\le \frac{E_p^2}{4\pi^2 t^2 l^2}\quad(l\ge 1),
+\end{equation}
+and $R_l(k,p;t)$ is nonnegative and nonincreasing in $l\in\N$. Consequently,
+\begin{equation}\label{eq:Sl-bounds}
+0\le S_l(k,p;t)\le A(k,p)\qquad\text{for all }l\in\N.
+\end{equation}
+
+\subsection{Phonon spectrum, normal branch, and pairing equation}
+
+Consider a finite list of energy-independent phonon modes consisting of a nonempty positive set $\mathcal{P}$ with strengths $\lambda_p>0$ and frequencies $\Omega_p>0$ ($p\in\mathcal{P}$), and a possibly empty finite negative set $\mathcal{N}$ with strengths $-\nu_r<0$ ($\nu_r>0$) and frequencies $\Xi_r>0$ ($r\in\mathcal{N}$). Define
+\[
+\Lambda_+=\sum_{p\in\mathcal{P}}\lambda_p,\qquad \Lambda_-=\sum_{r\in\mathcal{N}}\nu_r,\qquad S=\Lambda_+-\Lambda_-,
+\]
+and for each $l\in\N$ and $t>0$ put $f_\Omega(l;t)=\Omega^2/[\Omega^2+(2\pi t l)^2]$,
+\begin{equation}\label{eq:F-transfer}
+F_l^+(t)=\sum_{p\in\mathcal{P}}\lambda_p f_{\Omega_p}(l;t),\qquad F_l(t)=F_l^+(t)-\sum_{r\in\mathcal{N}}\nu_r f_{\Xi_r}(l;t),\qquad F_l^{\mathrm{abs}}(t)=F_l^+(t)+\sum_{r\in\mathcal{N}}\nu_r f_{\Xi_r}(l;t).
+\end{equation}
+
+Set $x_n=2n+1$ and $\omega_n=\pi t x_n$ for $n\in\N$. Let $X=\ell^\infty(\N;L^\infty([-E,\infty)))$ with norm $\|Z\|_X=\sup_{n\ge 0}\operatorname{ess\,sup}_{x\ge -E}|Z_n(x)|$, where equalities and inequalities in energy hold almost everywhere. On $X_+=\{Z\in X: Z_n(x)\ge 1\text{ a.e.}\}$, the exact no-fold full-band $N_1$ normal-state map $T_t$ is defined by
+\begin{equation}\label{eq:normal-map}
+\begin{aligned}
+(T_t Z)_n(x)
+ &=1+\frac{t}{\omega_n}\sum_{q=0}^\infty\int_{-E}^\infty
+    \rho(y)\,\frac{\omega_q Z_q(y)}{(\omega_q Z_q(y))^2+y^2}\\
+ &\qquad{}\times\Bigl[F_{|n-q|}(t)-F_{n+q+1}(t)\\
+ &\hspace{5.5em}{}+R_{|n-q|}(k(x),p(y);t)-R_{n+q+1}(k(x),p(y);t)\Bigr]\dd y ,
+\end{aligned}
+\end{equation}
+where $k(x)=p(x)$. The free-initialized normal sequence is $Z^{(0)}\equiv 1$, $Z^{(k+1)}=T_t Z^{(k)}$ ($k\ge 0$). When $Z^{(k)}$ converges in $X$ to a fixed point $Z=T_t Z\in X_+$, we call $Z$ the actual free-initialized $N_1$ normal branch at temperature $t$.
+
+On this normal branch, retaining both the direct ($|n-q|$) and reflected ($n+q+1$) screened Coulomb folds, the linearized pairing operator $K_t$ acts on $\phi\in X$ by
+\begin{equation}\label{eq:pairing-op}
+\begin{aligned}
+(K_t\phi)_n(x)
+ &=t\sum_{q=0}^\infty\int_{-E}^\infty
+    \rho(y)\,\frac{\phi_q(y)}{(\omega_q Z_q(y))^2+y^2}\\
+ &\qquad{}\times\Bigl[F_{|n-q|}(t)+F_{n+q+1}(t)\\
+ &\hspace{5.5em}{}-S_{|n-q|}(k(x),p(y);t)-S_{n+q+1}(k(x),p(y);t)\Bigr]\dd y .
+\end{aligned}
+\end{equation}
+The bounded-gap linearized onset temperature is defined by
+\begin{equation}\label{eq:Tlin-def}
+\begin{aligned}
+T_{\mathrm{lin}}=\sup\bigl\{T>0 :\;&\text{the normal branch exists at }t=k_B T,\\
+ &\exists\,\phi\in X\setminus\{0\}\text{ such that }K_{k_B T}\phi=\phi\bigr\},
+\end{aligned}
+\end{equation}
+with $\sup\emptyset=0$.
+
+\subsection{Explicit standing assumptions}
+
+Throughout the paper we work under four explicit model assumptions:
+
+\begin{assumption}[A1: Fixed band and plasma parameters]\label{assump:A1}
+The parameters $H,m,k_F,\epsilon_b,E_p,k_{\mathrm{TF}}>0$ are fixed, finite, and strictly positive, preserving any physical jellium interrelations.
+\end{assumption}
+\noindent\emph{Reason.} Holding the electronic band and screening constants fixed isolates the effect of growing boson frequency scales, in contrast to the companion manuscript \cite{Companion} where $D\to\infty$ at fixed phonon parameters.
+
+\begin{assumption}[A2: Free-initialized $Z\ge 1$ normal branch]\label{assump:A2}
+At each temperature $t>0$ where the normal iteration is well posed, the normal widths $Z$ are taken as the limit in $X$ of the free-initialized iteration $Z^{(0)}\equiv 1$, $Z^{(k+1)}=T_t Z^{(k)}$.
+\end{assumption}
+\noindent\emph{Reason.} Proposition~\ref{prop:non-monotone} shows that $T_t$ need not preserve order, and fixed points with $Z<1$ are not classified here. The initialization uses the free widths, and Lemma~\ref{lem:branch} gives convergence and uniqueness in $X_+$ under the transfer envelope.
+
+\begin{assumption}[A3: Bounded-gap onset space $X$]\label{assump:A3}
+Onset in \eqref{eq:Tlin-def} requires a nonzero solution $\phi\in X=\ell^\infty(\N;L^\infty([-E,\infty)))$.
+\end{assumption}
+\noindent\emph{Reason.} Requiring $\phi\in X$ prevents spurious $L^2$-only or unbounded eigenfunctions from being counted as superconducting onsets; all escape theorems below prove regularity back into $X$.
+
+\begin{assumption}[A4: Energy-independent finite phonon spectra]\label{assump:A4}
+At each family index $j$, the phonon spectrum consists of finitely many modes with energy-independent couplings $\lambda_p,-\nu_r$ and strictly positive frequencies.
+\end{assumption}
+\noindent\emph{Reason.} Energy-independent couplings isolate the frequency-scale and signed-coupling balance questions without introducing momentum-dependent vertex form factors.
+
+\section{Analytic Foundations}\label{sec:foundations}
+
+This section provides complete, self-contained proofs of all analytic estimates needed for the escape theorems.
+
+\subsection{Exact full-band scalar integral and radial Coulomb bounds}
+
+\begin{lemma}[Full-band scalar integral]\label{lem:J-integral}
+For every $a>0$,
+\begin{equation}\label{eq:J-exact}
+J(a) := \int_{-E}^\infty \rho(y)\,\frac{a}{a^2+y^2}\dd y = \pi D\sqrt{\frac{\sqrt{E^2+a^2}+E}{2}}.
+\end{equation}
+In particular, $\pi D\sqrt{a/2}\le J(a)\le \pi D\sqrt{E+a}$ for all $a>0$.
+\end{lemma}
+
+\begin{proof}
+Substitute $y+E=u^2$ ($u\ge 0$, $\dd y=2u\dd u$, $\rho(y)=D u$) to obtain
+\[
+J(a) = 2D\int_0^\infty \frac{a u^2}{(u^2-E)^2+a^2}\dd u = D\int_{-\infty}^\infty \frac{a u^2}{(u^2-E)^2+a^2}\dd u.
+\]
+Let $\alpha=\sqrt{E+ia}$ be the square root in the first quadrant, so $\operatorname{Re}\alpha=\sqrt{(\sqrt{E^2+a^2}+E)/2}>0$ and $\operatorname{Im}\alpha>0$. The roots of $(u^2-E)^2+a^2=0$ in the upper half-plane are $u_1=\alpha$ and $u_2=-\bar\alpha$, with $\alpha^2-\bar\alpha^2=2ia$. Closing the contour in the upper half-plane yields
+\[
+J(a) = 2\pi i D a\left(\frac{\alpha^2}{2\alpha(\alpha^2-\bar\alpha^2)} + \frac{\bar\alpha^2}{-2\bar\alpha(\bar\alpha^2-\alpha^2)}\right) = \frac{\pi D}{2}(\alpha+\bar\alpha) = \pi D\operatorname{Re}\alpha,
+\]
+giving \eqref{eq:J-exact}. Since $\sqrt{E^2+a^2}+E\ge a$ and $\frac{1}{2}(\sqrt{E^2+a^2}+E)\le E+a$, the two inequalities follow immediately.
+\end{proof}
+
+\begin{lemma}[Radial rearrangement and bare Coulomb estimates]\label{lem:coulomb-rad}
+Set
+\[
+c(t)=\max\bigl\{8,\,4[1+(4a k_F^2/(\pi t))^2]\bigr\}
+\]
+for $t>0$.
+\begin{enumerate}
+\item[(i)] For every $w\ge \pi t$, $N\ge 1$, measurable $1\le z(y)\le N$, and $k\ge 0$, writing $f_z(y)=w z(y)/[(w z(y))^2+y^2]$,
+\begin{equation}\label{eq:rad-fz}
+\int_{-E}^\infty \rho(y) A(k,p(y)) f_z(y)\dd y \le C_{\mathrm{rad}}(t)\,\frac{N^{1/4}}{\sqrt{w}},\qquad C_{\mathrm{rad}}(t)=\frac{8 H\,c(t)^{1/4}}{3\pi\epsilon_b\sqrt{a}}.
+\end{equation}
+\item[(ii)] For every $t\ge 4a k_F^2/\pi$, every $w_q\ge \pi t$, every measurable function $a_q(y)\ge w_q$, and every $k\ge 0$,
+\begin{equation}\label{eq:rad-denom}
+\int_{-E}^\infty \rho(y)\,\frac{A(k,p(y))}{a_q(y)^2+y^2}\dd y \le \frac{4\sqrt{2}\,H}{\epsilon_b\sqrt{a}}\,w_q^{-3/2}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:dos-momentum} and \eqref{eq:bare-A}, for any measurable $g\ge 0$, with equality in the sense of nonnegative integrals,
+\begin{equation}\label{eq:3d-rewrite}
+\begin{aligned}
+&\int_{-E}^\infty\rho(y) A(k,p(y)) g(y)\dd y\\
+&\quad=\frac{H}{m k_F}\frac{m k_F}{2\pi^2\epsilon_b}
+ \int_0^\infty\left(\int_{S^2}\frac{\dd\sigma(\hat p)}{|k\hat e_3-p\hat p|^2}\right)
+ g(y(p))\,p^2\dd p\\
+&\quad=\frac{H}{2\pi^2\epsilon_b}\int_{\R^3}
+ \frac{g(y(|p|))}{|k\hat e_3-p|^2}\dd^3p .
+\end{aligned}
+\end{equation}
+Note that for $p\ge 2k_F$, $y(p)=\frac{H}{2m}(p^2-k_F^2)\ge \frac{3H}{8m}p^2 > a p^2$, whereas for $p\le 2k_F$, $a p^2\le 4a k_F^2$. Hence for any $w\ge \pi t$:
+\[
+\frac{1}{w^2+y(p)^2}\le \frac{1}{w^2+a^2 p^4}\quad (p\ge 2k_F),\qquad \frac{1}{w^2+y(p)^2}\le \frac{1}{w^2}\le \frac{1+(4a k_F^2/(\pi t))^2}{w^2+a^2 p^4}\quad (p\le 2k_F).
+\]
+Since $c(t)/2\ge 4\ge 1$ and $c(t)/2\ge 2[1+(4a k_F^2/(\pi t))^2]$ (and $c(t)=8$ whenever $t\ge 4a k_F^2/\pi$), we have in all cases
+\begin{equation}\label{eq:rad-comp}
+\frac{1}{w^2+y(p)^2}\le \frac{c(t)}{w^2+a^2 p^4}\qquad (p\ge 0,\ w\ge \pi t),
+\end{equation}
+with $c(t)=8$ when $t\ge 4a k_F^2/\pi$.
+By the Hardy-Littlewood rearrangement inequality on $\R^3$ (or the layer-cake representation together with the fact that the volume of the intersection of two balls of fixed radii decreases with center separation), for any nonnegative radially nonincreasing function $h(|p|)$ on $\R^3$, the integral $\int_{\R^3} |k\hat e_3 - p|^{-2} h(|p|)\dd^3 p$ is maximized at $k=0$, where it equals $4\pi\int_0^\infty h(p)\dd p$.
+
+For (i), $1\le z\le N$ gives $f_z(y)\le\min\{1/w,\,Nw/(w^2+y^2)\}$. By \eqref{eq:rad-comp}, $f_z(y(p))\le h_1(p):=\min\{1/w,\,c(t)Nw/(w^2+a^2p^4)\}$, a radially nonincreasing function. Apply \eqref{eq:3d-rewrite}, maximize at $k=0$, and split the radial integral at $p_0=(c(t)N)^{1/4}\sqrt{w/a}$, so $a^2p_0^4=c(t)Nw^2$:
+\[
+\begin{aligned}
+\int_{-E}^\infty\rho(y) A(k,p(y)) f_z(y)\dd y
+ &\le \frac{2H}{\pi\epsilon_b}\int_0^\infty h_1(p)\dd p\\
+ &\le \frac{2H}{\pi\epsilon_b}
+ \left(\frac{p_0}{w}+c(t)Nw\int_{p_0}^\infty\frac{\dd p}{a^2p^4}\right)\\
+ &= \frac{8H\,c(t)^{1/4}}{3\pi\epsilon_b\sqrt a}\,\frac{N^{1/4}}{\sqrt w}.
+\end{aligned}
+\]
+For (ii), since $a_q(y)\ge w_q\ge \pi t$ and $t\ge 4a k_F^2/\pi$ gives $c(t)=8$, \eqref{eq:rad-comp} gives $(a_q(y(p))^2+y(p)^2)^{-1}\le 8/(w_q^2+a^2 p^4)$, which is radially nonincreasing. Maximizing at $k=0$ yields
+\[
+\int_{-E}^\infty \rho(y)\,\frac{A(k,p(y))}{a_q(y)^2+y^2}\dd y \le \frac{16 H}{\pi\epsilon_b}\int_0^\infty \frac{\dd p}{w_q^2+a^2 p^4} = \frac{16 H}{\pi\epsilon_b}\cdot\frac{\pi}{2\sqrt{2a}\,w_q^{3/2}} = \frac{4\sqrt{2}\,H}{\epsilon_b\sqrt{a}}\,w_q^{-3/2},
+\]
+since $\int_0^\infty (1+u^4)^{-1}\dd u = \pi/(2\sqrt{2})$.
+\end{proof}
+
+\subsection{Signed-mode transfer dominance}
+
+\begin{lemma}[Signed-mode transfer dominance]\label{lem:signed-dom}
+Suppose $\mathcal{P},\mathcal{N}$ are both finite and nonempty, and define
+\begin{equation}\label{eq:kappa-eta}
+\kappa = \min_{p\in\mathcal{P},\,r\in\mathcal{N}}\min\left\{\left(\frac{\Omega_p}{\Xi_r}\right)^2,\,\left(\frac{\Xi_r}{\Omega_p}\right)^2\right\},\qquad \eta = 1 - \frac{\Lambda_-}{\kappa\Lambda_+}.
+\end{equation}
+If $\eta>0$ (equivalently $\Lambda_-<\kappa\Lambda_+$), then for all $t>0$ and all integers $0\le a_0<b_0$,
+\begin{equation}\label{eq:dom-ineq}
+\eta\bigl[F_{a_0}^+(t)-F_{b_0}^+(t)\bigr]\le F_{a_0}(t)-F_{b_0}(t)\le F_{a_0}^+(t)-F_{b_0}^+(t),\qquad \eta F_{a_0}^+(t)\le F_{a_0}(t)\le F_{a_0}^+(t).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any frequency $\Omega>0$ and $0\le a_0<b_0$, writing $v=2\pi t$,
+\[
+f_\Omega(a_0;t)-f_\Omega(b_0;t) = \frac{\Omega^2 v^2(b_0^2-a_0^2)}{(\Omega^2+v^2 a_0^2)(\Omega^2+v^2 b_0^2)}>0.
+\]
+For any pair $p\in\mathcal{P}$ and $r\in\mathcal{N}$, comparing $(\Omega_p^2+v^2 l^2)$ and $(\Xi_r^2+v^2 l^2)$ gives
+\[
+\frac{f_{\Xi_r}(a_0;t)-f_{\Xi_r}(b_0;t)}{f_{\Omega_p}(a_0;t)-f_{\Omega_p}(b_0;t)}
+= \frac{\Xi_r^2}{\Omega_p^2}\cdot\frac{\Omega_p^2+v^2 a_0^2}{\Xi_r^2+v^2 a_0^2}\cdot\frac{\Omega_p^2+v^2 b_0^2}{\Xi_r^2+v^2 b_0^2}
+\le \max\left\{\left(\frac{\Xi_r}{\Omega_p}\right)^2,\,\left(\frac{\Omega_p}{\Xi_r}\right)^2\right\}\le \frac{1}{\kappa},
+\]
+because each factor $\frac{\Omega_p^2+v^2 l^2}{\Xi_r^2+v^2 l^2}$ lies between $1$ and $(\Omega_p/\Xi_r)^2$ (so the product of two such factors is at most $\max\{1, (\Omega_p/\Xi_r)^4\}$, and multiplying by $(\Xi_r/\Omega_p)^2$ yields $\max\{(\Xi_r/\Omega_p)^2,(\Omega_p/\Xi_r)^2\}\le 1/\kappa$). Averaging against $\lambda_p/\Lambda_+$ and summing over $r\in\mathcal{N}$ gives
+\[
+\sum_{r\in\mathcal{N}}\nu_r\bigl[f_{\Xi_r}(a_0;t)-f_{\Xi_r}(b_0;t)\bigr]\le \frac{\Lambda_-}{\kappa\Lambda_+}\bigl[F_{a_0}^+(t)-F_{b_0}^+(t)\bigr],
+\]
+whence $F_{a_0}(t)-F_{b_0}(t)\ge \eta[F_{a_0}^+(t)-F_{b_0}^+(t)]$. The upper bound in the first chain of \eqref{eq:dom-ineq} holds because $f_{\Xi_r}(a_0;t)-f_{\Xi_r}(b_0;t)>0$. Letting $b_0\to\infty$ gives the second chain in \eqref{eq:dom-ineq}.
+\end{proof}
+
+\subsection{Existence and uniqueness of the free-initialized normal branch}
+
+We formulate the normal-branch, spread, true-width, and high-temperature Schur theorems under a unified monotonicity/envelope hypothesis that covers simultaneously positive modes, co-scaled signed modes (via Lemma~\ref{lem:signed-dom}), and fixed-frequency negative modes with $S>0$ at $t\ge t_j$.
+
+\begin{lemma}[Free-initialized $N_1$ normal branch]\label{lem:branch}
+Fix $t>0$, $\Lambda_{\mathrm{env}}>0$, and an envelope frequency $\Omega_{\mathrm{env}}>0$ such that for all integers $0\le a_0<b_0$,
+\begin{equation}\label{eq:env-branch}
+0\le F_{a_0}(t)-F_{b_0}(t)\le \Lambda_{\mathrm{env}}\bigl[f_{\Omega_{\mathrm{env}}}(a_0;t)-f_{\Omega_{\mathrm{env}}}(b_0;t)\bigr].
+\end{equation}
+Define $f^{\mathrm{env}}_l:=f_{\Omega_{\mathrm{env}}}(l;t)$ and
+\begin{equation}\label{eq:box-consts}
+\begin{aligned}
+A_t&=1+2\sum_{l=1}^\infty f^{\mathrm{env}}_l,\qquad B_t=2\sum_{l=1}^\infty \sqrt{l}\,f^{\mathrm{env}}_l,\qquad C_t=1+\frac{E_p^2}{12 t^2},\\
+U_t&=\frac{\Lambda_{\mathrm{env}} D}{\pi}\bigl[4\sqrt{E}A_t+3\sqrt{\pi t}(A_t+\sqrt{2}B_t)\bigr],\qquad V_t=\frac{C_{\mathrm{rad}}(t)\,C_t}{\pi\sqrt{\pi t}}.
+\end{aligned}
+\end{equation}
+Put $N_*=4(1+U_t+V_t)^2$. Then for every $N\ge N_*$, the closed box $[1,N]:=\{Z\in X: 1\le Z_n(x)\le N\text{ a.e.}\}$ is mapped into itself by $T_t$, and $T_t$ is a strict contraction on $[1,N]$ in the complete metric $d(Z,Y)=\|\log Z-\log Y\|_X$ with contraction factor at most $1-1/N$. Consequently $Z^{(k)}$ converges in $X$ to the unique fixed point $Z=T_t Z$ in $X_+$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:Rl-bounds} and \eqref{eq:env-branch}, every odd-fold coefficient in \eqref{eq:normal-map} is nonnegative and bounded above by $\Lambda_{\mathrm{env}}(f^{\mathrm{env}}_{|n-q|}-f^{\mathrm{env}}_{n+q+1})+R_{|n-q|}\le \Lambda_{\mathrm{env}} f^{\mathrm{env}}_{|n-q|}+c_{|n-q|}(t)A(k(x),p(y))$. For $w>0$ and $1\le z(y)\le N$, put $f_z(y)=w z(y)/[(w z(y))^2+y^2]$. Pointwise,
+\[
+f_z(y)\le \min\left\{\frac{1}{w},\,\frac{1}{2|y|},\,\frac{N w}{y^2}\right\}.
+\]
+Splitting $[-E,\infty)$ into $|y|\le w$, $w<|y|\le Nw$, and $|y|>Nw$, and using $\rho(y)\le D(\sqrt E+\sqrt{y_+})$ (where $y_+=\max(y,0)$), the constant-$D\sqrt E$ part extended to $\R$ contributes at most $D\sqrt E(2+\log N+2)\le4D\sqrt E\,\sqrt N$, since $4+\log N\le4\sqrt N$ for $N\ge1$. The $D\sqrt{y_+}$ part contributes at most
+\[
+\begin{aligned}
+&D\left(\frac{1}{w}\int_0^w\sqrt y\dd y
+ +\frac12\int_w^{Nw}y^{-1/2}\dd y
+ +Nw\int_{Nw}^\infty y^{-3/2}\dd y\right)\\
+&\quad=D\sqrt w\left(\frac23+(\sqrt N-1)+2\sqrt N\right)\le3D\sqrt{Nw}.
+\end{aligned}
+\]
+Setting $w=\omega_q=\pi t x_q$ and noting $\sqrt{x_q}\le \sqrt{x_n}+\sqrt{2|n-q|}$, summing over $q\ge 0$ yields the phonon bound $U_t\sqrt{N}/\sqrt{x_n}$ (since $\sum_{q\ge 0} f^{\mathrm{env}}_{|n-q|}\le A_t$ and $\sum_{q\ge 0}\sqrt{|n-q|}\,f^{\mathrm{env}}_{|n-q|}\le B_t$). For the Coulomb term, Lemma~\ref{lem:coulomb-rad}(i) with $w=\omega_q$ and $\sum_{q\ge 0} c_{|n-q|}(t)\le 1+2\sum_{l\ge 1}\frac{E_p^2}{4\pi^2 t^2 l^2}=C_t$ (using $\sum_{l=1}^\infty l^{-2}=\pi^2/6$) gives at most
+\[
+\frac{t}{\pi t x_n}\sum_{q=0}^\infty c_{|n-q|}(t)\,\frac{C_{\mathrm{rad}}(t) N^{1/4}}{\sqrt{\pi t x_q}}\le \frac{V_t N^{1/4}}{x_n}.
+\]
+Thus for every $Z\in[1,N]$, almost every $x\ge -E$, and every $n\ge 0$,
+\begin{equation}\label{eq:box-bound}
+1\le (T_t Z)_n(x) \le 1+\frac{U_t\sqrt{N}}{\sqrt{x_n}}+\frac{V_t N^{1/4}}{x_n}\le 1+(U_t+V_t)\sqrt{N}.
+\end{equation}
+If $N\ge 4(1+U_t+V_t)^2$, then $1+(U_t+V_t)\sqrt{N}\le \frac{N}{2}+\frac{N}{2}=N$, so $T_t([1,N])\subset [1,N]$. Absolute convergence of the series and integrals (and measurability in $x$) also follow from these uniform majorants.
+
+For contraction on $[1,N]$, let $Z,Y\in[1,N]$ and set $Z_s=\exp((1-s)\log Z+s\log Y)\in[1,N]$ for $s\in[0,1]$. For a scalar width $z_s=e^{v_s}$, $\frac{\dd}{\dd s}\log f_{z_s}(y)=\frac{y^2-\omega_q^2 z_s^2}{y^2+\omega_q^2 z_s^2}\frac{\dd v_s}{\dd s}$, so $\bigl|\frac{\dd}{\dd s}f_{Z_{s,q}}(y)\bigr|\le f_{Z_{s,q}}(y)\,d(Z,Y)$. Differentiate under the sum and integral in \eqref{eq:normal-map}, using the same uniform majorant times $d(Z,Y)$, and divide by the positive value $(T_t Z_s)_n(x)$. Since this value is at most $N$,
+\[
+\left|\frac{\dd}{\dd s}\log (T_t Z_s)_n(x)\right| \le \frac{(T_t Z_s)_n(x)-1}{(T_t Z_s)_n(x)}\,d(Z,Y) \le \left(1-\frac{1}{N}\right)d(Z,Y)\qquad\text{a.e.}
+\]
+Integrating over $s\in[0,1]$ and taking the supremum over $n,x$ gives $d(T_t Z,T_t Y)\le(1-1/N)d(Z,Y)$. Since $1\le Z,Y\le N$, $\|Z-Y\|_X\le N d(Z,Y)$, so convergence in $d$ implies convergence in $X$. Any fixed point in $X_+$ lies in $[1,N]$ for $N\ge \max(N_*,\|Z\|_X)$, yielding uniqueness in $X_+$.
+\end{proof}
+
+\begin{proposition}[Order-monotonicity obstruction for $T_t$]\label{prop:non-monotone}
+The normal map $T_t$ is not order-monotone on $X_+$: for any $t>0$ and any mode list with $F_0(t)-F_1(t)>0$ (in particular, any positive mode), choosing $Z\equiv 1$, $0<\epsilon<\min(E,\omega_0)$, and $Y_n(y)=1+\mathbf{1}_{\{n=0,\,|y|<\epsilon\}}$ gives $Y\ge Z$, yet $(T_t Y)_0(x)<(T_t Z)_0(x)$ for almost every finite $x\ge -E$.
+\end{proposition}
+
+\begin{proof}
+At $n=q=0$ and $|y|<\epsilon<\omega_0$, $y^2<2\omega_0^2$ implies $\frac{2\omega_0}{(2\omega_0)^2+y^2}<\frac{\omega_0}{\omega_0^2+y^2}$. The odd phonon coefficient $F_0-F_1>0$ and the Coulomb odd coefficient $R_0(k(x),p(y);t)-R_1(k(x),p(y);t)$ are strictly positive almost everywhere on $|y|<\epsilon$, while every other index and energy value of $Y$ agrees with $Z$. Hence $(T_t Y)_0(x)<(T_t Z)_0(x)$ a.e.
+\end{proof}
+
+\subsection{High-temperature true-width bounds and Schur ceilings}
+
+\begin{lemma}[High-temperature energy-spread and true-width bounds]\label{lem:high-t-widths}
+Suppose that at temperature $t$, in addition to \eqref{eq:env-branch}, there exist $\delta>0$ and $\Omega_{\mathrm{env}}>0$ such that $t\ge \max(\Omega_{\mathrm{env}},E_p,4a k_F^2/\pi)$ and
+\begin{equation}\label{eq:odd-floor}
+F_0(t)-F_{2n+1}(t)\ge \delta\qquad\text{for all }n\ge 0.
+\end{equation}
+Define the constants
+\begin{equation}\label{eq:width-consts}
+\begin{aligned}
+A_0&=\frac{13}{12},\qquad B_0=\frac{\zeta(3/2)}{2\pi^2},\qquad C_{\mathrm{c}}=\frac{8 H\,8^{1/4} A_0}{3\pi^2\epsilon_b\sqrt{a\pi}},\\
+C_{\mathrm{ph}}&=\frac{\Lambda_{\mathrm{env}} D}{\pi}\left[\frac{4\sqrt{E}A_0}{\sqrt{\Omega_{\mathrm{env}}}}+3\sqrt{\pi}(A_0+\sqrt{2}B_0)\right],\\
+C_N&=4\left(\frac{1}{\sqrt{\Omega_{\mathrm{env}}}}+C_{\mathrm{ph}}+\frac{C_{\mathrm{c}}}{\Omega_{\mathrm{env}}}\right)^2,\qquad T_\delta = \bigl[2 C_{\mathrm{c}} C_N^{1/4}\bigr]^4,\\
+Q &= \frac{\Lambda_{\mathrm{env}} D\sqrt{C_N}}{\pi}\left[\frac{4\sqrt{E}A_0}{\sqrt{\Omega_{\mathrm{env}}}}+3\sqrt{\pi}(A_0+\sqrt{2}B_0)\right] + \frac{C_{\mathrm{c}} C_N^{1/4}}{\Omega_{\mathrm{env}}^{5/4}},\qquad b_* = \frac{2\pi^2 D^2\delta^2}{9}.
+\end{aligned}
+\end{equation}
+If also $t\ge T_\delta$, then on the free-initialized normal branch $Z=T_t Z\in X_+$ of Lemma~\ref{lem:branch}, writing $s_n=\operatorname{ess\,inf}_x Z_n(x)$ and $M_n=\operatorname{ess\,sup}_x Z_n(x)$,
+\begin{equation}\label{eq:width-bounds}
+\begin{aligned}
+1\le s_n\le Z_n(x)\le M_n&\le 1+\frac{Q t}{\sqrt{x_n}},\\
+0\le C_n(x)\le M_n-s_n &\le \frac{C_{\mathrm{c}} C_N^{1/4} t^{-1/4}}{x_n}\le \frac{1}{2},\\
+\omega_n Z_n(x) &\ge \max\bigl\{\pi t x_n,\,b_* t^2\bigr\}\qquad\text{for a.e. }x\ge -E,\ n\ge 0,
+\end{aligned}
+\end{equation}
+where $C_n(x)$ denotes the nonnegative retarded Coulomb contribution to $Z_n(x)-1$ in \eqref{eq:normal-map}.
+\end{lemma}
+
+\begin{proof}
+Because $t\ge\max(\Omega_{\mathrm{env}},E_p,4a k_F^2/\pi)$, we have $c(t)=8$, $f^{\mathrm{env}}_l\le \Omega_{\mathrm{env}}^2/(4\pi^2 t^2 l^2)\le 1/(4\pi^2 l^2)$ for $l\ge 1$, so $A_t\le 1+\frac{2}{4\pi^2}\frac{\pi^2}{6}=\frac{13}{12}=A_0$, $B_t\le \frac{2}{4\pi^2}\zeta(3/2)=B_0$, and $C_t\le 1+\frac{1}{12}=A_0$. Consequently $U_t\le C_{\mathrm{ph}}\sqrt{t}$ and $V_t\le C_{\mathrm{c}}/\sqrt{t}$. Since $t\ge \Omega_{\mathrm{env}}$, the invariant box size satisfies $N_*=4(1+U_t+V_t)^2\le C_N t$. Inserting $N=C_N t$ into \eqref{eq:box-bound} and using $t\ge\Omega_{\mathrm{env}}$ gives $Z_n(x)\le 1+Q t/\sqrt{x_n}$.
+
+The phonon term in \eqref{eq:normal-map} does not depend on the outgoing energy $x$, while $0\le C_n(x)\le V_t N^{1/4}/x_n$. Moreover, $\operatorname{ess\,inf}_x C_n(x)=0$. For each fixed $q$, dominate its contribution using \eqref{eq:3d-rewrite} with the radial majorant $h_1$ of Lemma~\ref{lem:coulomb-rad}(i) at $w=\omega_q$. This function lies in $L^1(\R^3)$ and decays as $O(|p|^{-4})$. For $k=k(x)\to\infty$, split the convolution into $|p|\le k/2$, the part of $|p|>k/2$ with $|k\hat e_3-p|\le 1$, and the remaining part. These contributions are bounded by $4\|h_1\|_1/k^2$, $4\pi h_1(k/2)$, and the $L^1$ tail of $h_1$ beyond $k/2$, respectively, and all tend to zero. For fixed $n$ the summable majorant $c_{|n-q|}(t)C_{\mathrm{rad}}(t)N^{1/4}/\sqrt{\omega_q}$ allows passage to the limit in the sum over $q$. Thus $M_n-s_n=\operatorname{ess\,sup}_x C_n(x)\le C_{\mathrm{c}} C_N^{1/4}t^{-1/4}/x_n\le1/2$ by $V_t\le C_{\mathrm{c}}/\sqrt t$, $N=C_N t$, and $t\ge T_\delta$.
+
+Finally, let $s=s_n$ and $c=M_n/s\le (s+1/2)/s\le 3/2$. For $s\le z\le c s$, pointwise comparison gives $\frac{z}{z^2\omega_n^2+y^2}\ge \frac{s}{c(s^2\omega_n^2+y^2)}$, so
+\[
+\int_{-E}^\infty \rho(y)\,\frac{\omega_n Z_n(y)}{(\omega_n Z_n(y))^2+y^2}\dd y \ge \frac{J(\omega_n s)}{c}\ge \frac{2}{3}\pi D\sqrt{\frac{\omega_n s}{2}}
+\]
+by Lemma~\ref{lem:J-integral}. Dropping all $q\ne n$ terms and the nonnegative Coulomb term $C_n(x)$ in \eqref{eq:normal-map} (all terms are nonnegative by \eqref{eq:env-branch} and \eqref{eq:Rl-bounds}) and using \eqref{eq:odd-floor} yields
+\[
+s-1 \ge \frac{t}{\omega_n}\delta \cdot\frac{2}{3}\pi D\sqrt{\frac{\pi t x_n s}{2}} = \frac{2}{3}\delta D\sqrt{\frac{\pi t}{2 x_n}}\sqrt{s}.
+\]
+Because $s>s-1\ge \frac{2}{3}\delta D\sqrt{\frac{\pi t}{2 x_n}}\sqrt{s}$, dividing by $\sqrt{s}$ and squaring gives $s>\frac{2\pi D^2\delta^2 t}{9 x_n}$. Hence $\omega_n Z_n(x)\ge \pi t x_n s > b_* t^2$. The bound $\omega_n Z_n(x)\ge \pi t x_n$ holds because $Z_n\ge 1$.
+\end{proof}
+
+\begin{theorem}[High-temperature bounded-gap Schur ceiling]\label{thm:high-t-ceiling}
+Let $T_{\mathrm{env}}\ge \max(\Omega_{\mathrm{env}},E_p,4a k_F^2/\pi)$.
+For all $t\ge T_{\mathrm{env}}$, suppose conditions \eqref{eq:env-branch} and \eqref{eq:odd-floor}
+hold with fixed positive constants $\Lambda_{\mathrm{env}},\Omega_{\mathrm{env}},\delta>0$.
+Assume also that, for every integer $l\ge 1$ and every such temperature,
+\[
+|F_l(t)|\le \Lambda_{\mathrm{env}} f_{\Omega_{\mathrm{env}}}(l;t).
+\]
+With $C_{\mathrm{c}},C_N,T_\delta,Q,b_*$ from Lemma~\ref{lem:high-t-widths},
+put $\theta=\delta/\Lambda_{\mathrm{env}}$ and define
+\begin{equation}\label{eq:schur-consts}
+\begin{aligned}
+P &= \frac{3\Omega_{\mathrm{env}}^2\bigl[2+3\sqrt{3}\,\zeta(3/2)\bigr]}{8\pi^2\theta},\qquad C=\frac{8\sqrt{2}\,H}{\epsilon_b\sqrt{a}},\\
+V &= C\left[\frac{2}{b_*^{3/2}\sqrt{\Omega_{\mathrm{env}}}}+\frac{3}{\sqrt{\pi}\,b_*}+\frac{3\sqrt{\Omega_{\mathrm{env}}}}{\pi\sqrt{b_*}}\right],\\
+t_0 &= \max\left\{T_{\mathrm{env}},\,T_\delta,\,\frac{1}{\Omega_{\mathrm{env}} Q^2},\,8 Q P,\,64 Q^2 V^2\right\}.
+\end{aligned}
+\end{equation}
+Then for every $t>t_0$, the exact pairing equation $K_t\phi=\phi$ has no nonzero solution $\phi\in X$; in particular, if the hypotheses hold for all sufficiently large $t$, then $k_B T_{\mathrm{lin}}\le t_0$.
+\end{theorem}
+
+\begin{proof}
+Fix $t>t_0$ and set $I_n=\int_{-E}^\infty \rho(y)[(\omega_n Z_n(y))^2+y^2]^{-1}\dd y$ and $p_n=\Lambda_{\mathrm{env}} t I_n$. In \eqref{eq:normal-map}, every off-diagonal term and $C_n(x)$ are nonnegative, while $\omega_n Z_n(y)\ge \omega_n s_n$, so keeping only the $q=n$ phonon term gives
+\[
+\bigl[F_0(t)-F_{2n+1}(t)\bigr]\omega_n s_n t I_n \le \omega_n (Z_n(x)-1).
+\]
+Dividing by $\omega_n s_n$ and using $Z_n(x)\le s_n+1/2$ from \eqref{eq:width-bounds} together with \eqref{eq:odd-floor} yields
+\begin{equation}\label{eq:diag-I}
+\bigl[F_0(t)-F_{2n+1}(t)\bigr] t I_n \le \frac{Z_n(x)-1}{s_n} \le 1-\frac{1}{2 s_n},\qquad p_n \le \frac{1}{\theta}\left(1-\frac{1}{2 s_n}\right)\le \frac{3}{2\theta}.
+\end{equation}
+Put $L=t/\Omega_{\mathrm{env}}\ge 1$, $u_n=\min(x_n,L)\ge 1$, and $h_n=u_n^{-1/2}\in[L^{-1/2},1]$. Since $x\mapsto \min(x,L)/x$ is nonincreasing, if $x_n>x_q$ then $u_n/u_q\le x_n/x_q = 1+2(n-q)/x_q \le 1+2|n-q|$, while if $x_n\le x_q$ then $u_n/u_q\le 1\le 1+2|n-q|$. Thus $h_q/h_n=\sqrt{u_n/u_q}\le \sqrt{1+2|n-q|}$. For the reflected index $l=n+q+1$, we have $|n-q|\le l$ and $1+2l\le 3l$; for $l=|n-q|\ge 1$, also $1+2l\le 3l$.
+
+Let $|K_t|$ denote the operator obtained by taking the pointwise absolute value of the pairing kernel. Act on the positive weight $h_n$ (viewed as constant in energy) and bound the phonon and Coulomb parts separately by the triangle inequality. For the phonon part, the $q=n$ diagonal term is
+\[
+\begin{aligned}
+\bigl|F_0(t)+F_{2n+1}(t)\bigr|tI_n
+ &\le \bigl[F_0(t)-F_{2n+1}(t)\bigr]tI_n+2|F_{2n+1}(t)|tI_n\\
+ &\le 1-\frac{1}{2s_n}+2 f^{\mathrm{env}}_{2n+1}p_n\\
+ &\le 1-\frac{1}{2s_n}+\frac{3\Omega_{\mathrm{env}}^2}{4\pi^2\theta t^2},
+\end{aligned}
+\]
+using \eqref{eq:diag-I} and $f^{\mathrm{env}}_{2n+1}\le \Omega_{\mathrm{env}}^2/(4\pi^2 t^2)$. For $q\ne n$, each transfer index $l\ge 1$ occurs at most twice as $|n-q|=l$ and at most once as $n+q+1=l$, and $t I_q = p_q/\Lambda_{\mathrm{env}} \le 3/(2\theta\Lambda_{\mathrm{env}})$ while $|F_l(t)|\le \Lambda_{\mathrm{env}} f^{\mathrm{env}}_l \le \Lambda_{\mathrm{env}}\Omega_{\mathrm{env}}^2/(4\pi^2 t^2 l^2)$. Summing over $l\ge 1$ with $h_q/h_n\le \sqrt{3l}$ bounds the $q\ne n$ phonon contribution to $(|K_t^{\mathrm{ph}}|h)_n/h_n$ by
+\[
+\sum_{l=1}^\infty 3\cdot\frac{\Lambda_{\mathrm{env}}\Omega_{\mathrm{env}}^2}{4\pi^2 t^2 l^2}\cdot\frac{3}{2\theta\Lambda_{\mathrm{env}}}\sqrt{3l} = \frac{9\sqrt{3}\,\zeta(3/2)\,\Omega_{\mathrm{env}}^2}{8\pi^2\theta t^2}.
+\]
+Combining the diagonal and off-diagonal phonon terms gives $(|K_t^{\mathrm{ph}}|h)_n/h_n \le 1 - \frac{1}{2s_n} + \frac{P}{t^2}$.
+
+For the screened Coulomb part, \eqref{eq:Sl-bounds} gives $S_{|n-q|}+S_{n+q+1}\le 2A$, and \eqref{eq:width-bounds} gives $\omega_q Z_q(y)\ge w_q:=\max(b_* t^2,\pi t x_q)\ge \pi t$. Applying Lemma~\ref{lem:coulomb-rad}(ii) to each fold and noting $h_q=\max(x_q^{-1/2},L^{-1/2})\le x_q^{-1/2}+L^{-1/2}$ yields
+\[
+(|K_t^{\mathrm{c}}|h)_n(x) \le C t \sum_{q=0}^\infty \bigl(x_q^{-1/2}+L^{-1/2}\bigr) w_q^{-3/2}.
+\]
+Let $\psi(u)=(u^{-1/2}+L^{-1/2})\max(b_* t^2,\pi t u)^{-3/2}$, which is strictly decreasing on $(0,\infty)$. Because $x_q=2q+1$ has step $2$, $\sum_{q\ge 0}\psi(x_q)\le \psi(1)+\frac{1}{2}\int_0^\infty \psi(u)\dd u$. Since $L\ge 1$ and $\max(b_* t^2,\pi t)\ge b_* t^2$, $\psi(1)\le 2 b_*^{-3/2} t^{-3}\le 2 b_*^{-3/2}\Omega_{\mathrm{env}}^{-1/2} t^{-5/2}$ (as $t\ge\Omega_{\mathrm{env}}$). Splitting the integral at $u_*=b_* t/\pi$ gives
+\[
+\begin{aligned}
+\frac12\int_0^\infty\psi(u)\dd u
+ &=\frac12\int_0^{u_*}b_*^{-3/2}t^{-3}(u^{-1/2}+L^{-1/2})\dd u\\
+ &\quad+\frac12\int_{u_*}^\infty(\pi t)^{-3/2}
+    (u^{-2}+L^{-1/2}u^{-3/2})\dd u\\
+ &=\left(\frac{3}{2\sqrt\pi\,b_*}
+    +\frac{3\sqrt{\Omega_{\mathrm{env}}}}{2\pi\sqrt{b_*}}\right)t^{-5/2}.
+\end{aligned}
+\]
+The $V/C$ in \eqref{eq:schur-consts} uses twice each integral coefficient and keeps the bound on $\psi(1)$ unchanged. We use this conservative $V$, which bounds the Coulomb row ratio by $V\sqrt{u_n}\,t^{-3/2}$ after multiplying the sum by $Ct$ and dividing by $h_n=u_n^{-1/2}$.
+
+Finally, from \eqref{eq:width-bounds}, $s_n\le 1+Q t/\sqrt{x_n}\le 1+Q t/\sqrt{u_n} \le (\sqrt{L}+Q t)/\sqrt{u_n}$ (since $u_n\le L$), so $\frac{1}{2s_n}\ge \frac{\sqrt{u_n}}{2(\sqrt{L}+Q t)}$. Since $\sqrt{u_n}\ge 1$, adding the phonon and Coulomb rows gives
+\begin{equation}\label{eq:schur-contraction}
+\frac{(|K_t|h)_n(x)}{h_n} \le 1 - \sqrt{u_n}\,\Delta(t),\qquad \Delta(t):=\frac{1}{2(\sqrt{L}+Q t)}-\frac{P}{t^2}-\frac{V}{t^{3/2}}.
+\end{equation}
+For $t>t_0$, we have
+\[
+\begin{aligned}
+\sqrt{L}&=\sqrt{t/\Omega_{\mathrm{env}}}<Q t,\\
+P/t^2&<1/(8Q t),\\
+V/t^{3/2}&<1/(8Q t),
+\end{aligned}
+\]
+so $\Delta(t)>1/(4Qt)-1/(4Qt)=0$.
+Since $h_n\in[L^{-1/2},1]$, if $K_t\phi=\phi$ with $\phi\in X$, then
+$M:=\sup_n \operatorname{ess\,sup}_x |\phi_n(x)|/h_n <\infty$
+satisfies $M\le (1-\Delta(t))M$, forcing $M=0$ and hence $\phi=0$ in $X$.
+\end{proof}
+
+\subsection{Compact self-adjoint operator, norm continuity, and regularity}
+
+\begin{lemma}[Hilbert space realization, compactness, continuity, and $X$-regularity]\label{lem:hilbert-reg}
+Assume the phonon list is finite, so $|F_l(t)|\le F_l^{\mathrm{abs}}(t)$. At a temperature $t>0$ on the free-initialized normal branch, define $d_n(y)=[(\omega_n Z_n(y))^2+y^2]^{-1}$ and $\dd\mu_n(y)=\rho(y)d_n(y)\dd y$, and form $\mathcal{H}_t=\bigoplus_{n=0}^\infty L^2([-E,\infty),\dd\mu_n)$.
+\begin{enumerate}
+\item[(i)] On $\mathcal{H}_t$, the pairing equation $K_t\phi=\phi$ is equivalent (for $\phi\in\mathcal{H}_t$) to $\mathcal{L}_t\phi=\phi$, where $\mathcal{L}_t$ is the self-adjoint integral operator with symmetric kernel $t[F_{|n-m|}(t)+F_{n+m+1}(t)-S_{|n-m|}(k(x),p(y);t)-S_{n+m+1}(k(x),p(y);t)]$. Equivalently, conjugating by $\sqrt{\rho\,d_n}$ maps $\mathcal{L}_t$ unitarily onto a self-adjoint operator $\widetilde{\mathcal{L}}_t$ on the fixed $t$-independent Hilbert space $\mathcal{H}_0=\bigoplus_{n=0}^\infty L^2([-E,\infty),\dd y)$.
+\item[(ii)] These operators are compact. On a compact interval $[t_a,t_b]\subset(0,\infty)$ for a fixed spectrum with \eqref{eq:env-branch} holding throughout with fixed envelope parameters, $t\mapsto\widetilde{\mathcal{L}}_t$ is continuous in operator norm on $\mathcal{H}_0$. In particular, $t\mapsto\sup\operatorname{spec}(\mathcal{L}_t)$ is continuous there.
+\item[(iii)] If $\mathcal{L}_t$ admits a strict symmetric weighted Schur bound $(|K_t|h)_n(x)/h_n\le r<1$ for some positive sequence $h_n>0$, then $\|\mathcal{L}_t\|_{\mathcal{H}_t\to\mathcal{H}_t}\le r<1$, even when $(h_n)\notin\mathcal{H}_t$.
+\item[(iv)] Every eigenfunction of $\mathcal{L}_t$ at eigenvalue $1$ has a representative in $X=\ell^\infty(\N;L^\infty([-E,\infty)))$ and solves the original equation $K_t\phi=\phi$ in $X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Writing the measure $\dd\mu_n(y)=\rho(y)d_n(y)\dd y$ makes the kernel of $K_t$ in \eqref{eq:pairing-op} symmetric in $(n,x)\leftrightarrow(m,y)$, since $A(k(x),p(y))=A(p(y),k(x))$ and $S_l(k,p;t)=S_l(p,k;t)$. Conjugating by the unitary multiplication $U_t:\mathcal{H}_t\to\mathcal{H}_0$, $(U_t\phi)_n=\sqrt{\rho\,d_n}\,\phi_n$, gives $\widetilde{\mathcal{L}}_t=U_t\mathcal{L}_t U_t^*$.
+
+(ii) Split $\widetilde{\mathcal{L}}_t=\widetilde{\mathcal{L}}_t^{\mathrm{c}}+\widetilde{\mathcal{L}}_t^{\mathrm{ph}}$ into screened Coulomb and phonon parts.
+For the Coulomb part, using $Z_n\ge 1$ and $\sum_{n=0}^\infty \frac{1}{\pi^2 t^2(2n+1)^2+y^2}\le \min\bigl\{\frac{1}{8t^2},\,\frac{1}{2t|y|}+\frac{1}{\pi^2 t^2+y^2}\bigr\}\le \frac{C_1(t)}{1+p(y)^2}$ together with $\rho(y)\dd y=\frac{H}{m k_F}p^2\dd p$, the sum of measures satisfies $\sum_{n=0}^\infty \dd\mu_n(y(p))\le C_2(t)\min(p^2,1)\dd p$. Since $0\le S_{|n-m|}+S_{n+m+1}\le 2A$ and $A(k,p)=\frac{2\pi N(0)}{\epsilon_b k p}\log\frac{k+p}{|k-p|}$, summing the squared kernel over $n,m\ge 0$ bounds $\|\widetilde{\mathcal{L}}_t^{\mathrm{c}}\|_{\mathrm{HS}}^2$ by a constant multiple of
+\begin{equation}\label{eq:HS-bound}
+\int_0^\infty\int_0^\infty \frac{\min(k^2,1)\,\min(p^2,1)}{k^2 p^2}\left(\log\frac{k+p}{|k-p|}\right)^2\dd k\dd p <\infty.
+\end{equation}
+By symmetry take $k\le p$. On $k,p\le2$ the prefactor is at most $1$, and both $\log(k+p)$ and $\log|k-p|$ are square-integrable on this square. On $k\le1$, $p\ge2$, the bound $\log[(p+k)/(p-k)]\le Ck/p$ gives a constant times $\int_0^1\dd k\int_2^\infty p^{-4}\dd p$. On $1\le k\le p$, set $k=up$ to bound the integral by $\int_1^\infty p^{-3}\dd p\int_0^1 u^{-2}(\log[(1+u)/(1-u)])^2\dd u$. The logarithm is $O(u)$ at zero and $O(1+|\log(1-u)|)$ at one, so both factors are finite. Thus $\widetilde{\mathcal{L}}_t^{\mathrm{c}}$ is Hilbert-Schmidt, hence compact.
+
+For the phonon part put $m_n(t)=\int_{-E}^\infty\dd\mu_n(y)$. Lemma~\ref{lem:J-integral} and $Z_n\ge1$ give $m_n(t)\le J(\omega_n)/\omega_n\le C_3(t)/\sqrt{x_n}$. Set $e_n=\sqrt{\rho d_n/m_n(t)}$ and let $E_t:\mathcal{H}_0\to\ell^2(\N)$ be the contraction $(E_t\psi)_n=\langle e_n,\psi_n\rangle$. Put $W_t=\operatorname{diag}(\sqrt{m_n(t)})$ and let $\mathsf F_t$ have entries $F_{|n-m|}(t)+F_{n+m+1}(t)$. Then $\widetilde{\mathcal{L}}_t^{\mathrm{ph}}=tE_t^*W_t\mathsf F_t W_t E_t$. The symmetric $\mathsf F_t$ has absolute row sums bounded by $2\sum_{l\ge0} F_l^{\mathrm{abs}}(t)<\infty$, hence is bounded by Schur's test. Truncating $W_t$ to its first $N_0$ entries changes it in norm by $\sup_{n\ge N_0}\sqrt{m_n(t)}\to0$, so the resulting finite-rank phonon operators converge in norm.
+
+For continuity on $[t_a,t_b]$, the box constants of Lemma~\ref{lem:branch} are uniformly bounded, giving one invariant box $[1,N]$ and contraction factor $1-1/N$. At fixed $Z\in[1,N]$, $t/\omega_n$ is constant in $t$ and the magnitude of the derivative of the normal scalar factor with respect to $\log t$ is at most the factor itself. Also $|t\partial_t F_l|\le2F_l^{\mathrm{abs}}$ and $|t\partial_t R_l|\le2c_l A$. The absolute derivatives of the odd-fold coefficients are bounded by $4F_{|n-q|}^{\mathrm{abs}}+4c_{|n-q|}A$, using the decreasing envelopes. The undifferentiated coefficients obey the same bound with $2$ in place of $4$. By the product rule the row estimates of Lemma~\ref{lem:branch}, applied with these envelopes (with uniform $O(l^{-2})$ tails for $l\ge1$), bound the derivative uniformly in the row and in $Z\in[1,N]$. Integrating in $\log t$ gives $\|T_t Z-T_s Z\|_X\le C|\log(t/s)|$ uniformly on the box. The uniform contraction gives continuity of the fixed points in the log metric and hence in $X$.
+
+Along any convergent sequence of temperatures, $d_n$ therefore converge almost everywhere. The majorant in \eqref{eq:HS-bound} is uniform on the interval by $Z\ge1$ and $t_a>0$, so dominated convergence gives continuity of $\widetilde{\mathcal{L}}_t^{\mathrm{c}}$ in Hilbert-Schmidt norm. In the finite-rank phonon operators each retained matrix entry and $m_n(t)$ is continuous, and $e_n$ is continuous in $L^2$ by dominated convergence. The uniform bounds on $\|\mathsf F_t\|$ and $m_n(t)\le C/\sqrt{x_n}$ give uniform truncation error tending to zero. Thus $\widetilde{\mathcal{L}}_t$ is norm continuous; the top spectral value is continuous by the variational characterization for bounded self-adjoint operators.
+
+(iii) Since the kernel $L_t(n,x;m,y)$ of $\mathcal{L}_t$ is symmetric, Schur's test applies for any strictly positive measurable weight $h_n(x)>0$. For $\phi\in\mathcal{H}_t$, Cauchy-Schwarz gives the estimate below, with both integrals understood on the disjoint union of the energy spaces (including the sums over $n,m$):
+\[
+\left|\langle\phi,\mathcal{L}_t\phi\rangle_{\mathcal{H}_t}\right| \le \iint \bigl|L_t(n,x;m,y)\bigr|\,\frac{h_m}{h_n}\,|\phi_n(x)|^2\dd\mu_m(y)\dd\mu_n(x)\le r\|\phi\|_{\mathcal{H}_t}^2,
+\]
+so $\|\mathcal{L}_t\|_{\mathcal{H}_t\to\mathcal{H}_t}\le r$ by self-adjointness.
+
+(iv) Let $\phi\in\mathcal{H}_t$ satisfy $\mathcal{L}_t\phi=\phi$. For $p\in\R^3$ put $q(p)=\sum_{n\ge0}d_n(y(|p|))|\phi_n(y(|p|))|$. Since $\sum_{n\ge0}d_n(y(|p|))\le C_1(t)/(1+|p|^2)$ and $\rho(y)\dd y$ corresponds to $(H/(4\pi m k_F))\dd^3p$ on radial functions, Cauchy-Schwarz in $n$ gives
+\[
+\begin{aligned}
+\int_{\R^3}q(p)^2\dd^3p
+ &\le\int_{\R^3}
+ \left(\sum_{n\ge0}d_n(y(|p|))\right)
+ \left(\sum_{n\ge0}d_n(y(|p|))|\phi_n(y(|p|))|^2\right)\dd^3p\\
+ &\le C_t'\|\phi\|_{\mathcal{H}_t}^2<\infty ,
+\end{aligned}
+\]
+so $q\in L^2(\R^3)$. In $\mathcal{L}_t\phi=\phi$, the phonon term satisfies
+\[
+\begin{aligned}
+&\left|t\sum_{m=0}^\infty [F_{|n-m|}(t)+F_{n+m+1}(t)]
+ \int_{-E}^\infty \phi_m(y)\dd\mu_m(y)\right|\\
+&\quad\le t\|\phi\|_{\mathcal{H}_t}
+ \left(\sum_{m=0}^\infty
+ [F_{|n-m|}^{\mathrm{abs}}(t)+F_{n+m+1}^{\mathrm{abs}}(t)]^2m_m(t)\right)^{1/2}\\
+&\quad\le B_{\mathrm{ph}},
+\end{aligned}
+\]
+uniformly in $n$ and $x$, since $m_m(t)\le C_3(t)$ and $F_l^{\mathrm{abs}}$ is square-summable. By \eqref{eq:Sl-bounds} and \eqref{eq:3d-rewrite}, both Coulomb folds together are bounded by $B_{\mathrm{c}}V(k(x)\hat e_3)$, where $V(k)=\int_{\R^3}|k-p|^{-2}q(p)\dd^3p$ for $k\in\R^3$ and $B_{\mathrm{c}}=tH/(\pi^2\epsilon_b)$. The Hardy-Littlewood-Sobolev inequality in $\R^3$ ($1/6=1/2-1/3$) takes $q\in L^2$ to $V\in L^6$. Since $V$ is radial, the eigenfunction equation gives $|\phi_n(y(|p|))|\le B_{\mathrm{ph}}+B_{\mathrm{c}}V(p)$ for almost every $p$ and all $n$. Sum with weights $d_n(y(|p|))$ to get
+\[
+q(p)\le \frac{C_1(t)[B_{\mathrm{ph}}+B_{\mathrm{c}}V(p)]}{1+|p|^2}.
+\]
+Substituting this back into $V(k)$ splits it into two terms:
+\[
+\begin{aligned}
+V(k)
+ &\le C_1(t)B_{\mathrm{ph}}\int_{\R^3}\frac{\dd^3p}{(1+|p|^2)|k-p|^2}\\
+ &\quad+C_1(t)B_{\mathrm{c}}\|V\|_{L^6(\R^3)}
+ \left(\int_{\R^3}\frac{\dd^3p}{[(1+|p|^2)|k-p|^2]^{6/5}}\right)^{5/6},
+\end{aligned}
+\]
+by H\"older's inequality with exponents $6$ and $6/5$. Because $(1+p^2)^{-1}$, $(1+p^2)^{-6/5}$, $|p|^{-2}$, and $|p|^{-12/5}$ are all radially decreasing on $\R^3$, the rearrangement inequality maximizes both integrals at $k=0$, where they equal respectively
+\[
+4\pi\int_0^\infty \frac{\dd p}{1+p^2} = 2\pi^2 <\infty,\qquad 4\pi\int_0^\infty \frac{p^{-2/5}}{(1+p^2)^{6/5}}\dd p <\infty
+\]
+(as the radial exponents are $2-12/5=-2/5>-1$ at zero and $2-24/5=-14/5<-1$ at infinity). Thus $V$ is uniformly bounded on $\R^3$, so $\|\phi\|_X\le B_{\mathrm{ph}}+B_{\mathrm{c}}\|V\|_\infty<\infty$.
+\end{proof}
+
+\subsection{Common asymptotic, Rayleigh witness, and crossing engine}
+
+\begin{lemma}[Asymptotic normal scale, $n=0$ telescoping, and crossing]\label{lem:escape-engine}
+Consider a sequence of finite phonon spectra indexed by integers $j\ge j_0$ together with test temperature energies $t_j\to\infty$ such that:
+\begin{enumerate}
+\item[(H1)] On $[t_j,\infty)$, the envelope \eqref{eq:env-branch}, odd floor \eqref{eq:odd-floor}, and $|F_l(t)|\le\Lambda_{\mathrm{env}} f_{\Omega_{\mathrm{env}}}(l;t)$ ($l\ge1$) hold with fixed $\Lambda_{\mathrm{env}},\delta>0$ and envelope frequencies $\Omega_{\mathrm{env}}=\Omega_{\mathrm{env}}(j)$ satisfying $0<\Omega_{\min}\le\Omega_{\mathrm{env}}(j)\le t_j$ for all sufficiently large $j$, with $\Omega_{\min}$ independent of $j$. Moreover, at $t=t_j$, $\epsilon_j:=F_1(t_j)>0$, $F_0(t_j)=S>0$ is constant in $j$, and for all $l\ge1$,
+\begin{equation}\label{eq:engine-tail}
+0\le F_l(t_j)\le C_0 \epsilon_j l^{-2},\qquad 0\le F_l(t_j)-F_{l+1}(t_j)\le \frac{C_{\Delta}\,\epsilon_j}{l^3},
+\end{equation}
+for constants $C_0,C_\Delta>0$ independent of $j$ and $l$.
+\item[(H2)] As $j\to\infty$, $t_j^{-1}=o(\epsilon_j)$ and $\epsilon_j\to 0$.
+\end{enumerate}
+Then for all sufficiently large $j$:
+\begin{enumerate}
+\item[(a)] At $t=t_j$, on the actual free-initialized normal branch $Z$, writing $s_n=\operatorname{ess\,inf}_y Z_n(y)$, $a_n=\omega_n s_n$, $G_n=\int_{-E}^\infty \rho(y)\frac{\omega_n Z_n(y)}{(\omega_n Z_n(y))^2+y^2}\dd y$, and $I_n=\int_{-E}^\infty \rho(y)[(\omega_n Z_n(y))^2+y^2]^{-1}\dd y$, we have for every fixed $n\in\N$
+\begin{equation}\label{eq:an-Gn-limit}
+\frac{a_n}{t_j^2}\to A_S:=\frac{\pi^2 D^2 S^2}{2},\qquad \frac{G_n}{t_j}\to \pi D\sqrt{\frac{A_S}{2}}=\frac{\pi^2 D^2 S}{2},
+\end{equation}
+uniformly $G_n/G_0 \le C'(1+\sqrt{n+1})$ for all $n\ge 0$, and $R_j:=S t_j I_0 = 1+o(\epsilon_j)$.
+\item[(b)] At $t=t_j$, $\sup\operatorname{spec}(\mathcal{L}_{t_j})\ge 1 + \epsilon_j/S + o(\epsilon_j) > 1$.
+\item[(c)] With $t_{0,j}<\infty$ given by Theorem~\ref{thm:high-t-ceiling} for member $j$, the actual free-initialized bounded-gap equation $K_t\phi=\phi$ has a nonzero solution $\phi\in X$ at some $t\in(t_j,\,2\max(t_j,t_{0,j}))$, so $k_B T_{\mathrm{lin}}(j)>t_j\to\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For sufficiently large $j$, (H1) and $t_j\to\infty$ give, respectively,
+\[
+\begin{aligned}
+\Omega_{\min}&\le\Omega_{\mathrm{env}}(j)\le t_j,\\
+t_j&\ge\max(E_p,4a k_F^2/\pi).
+\end{aligned}
+\]
+
+In \eqref{eq:width-consts}, $C_{\mathrm{c}}$ and $b_*>0$ are independent of $j$.
+The constants $C_{\mathrm{ph}},C_N,T_\delta,Q$ are bounded above by replacing the inverse powers of
+$\Omega_{\mathrm{env}}(j)$ with those of $\Omega_{\min}$.
+Thus for sufficiently large $j$ we can take $T_{\mathrm{env}}(j)=t_j$ in Theorem~\ref{thm:high-t-ceiling},
+and $t_j\ge T_\delta(j)$. Lemma~\ref{lem:high-t-widths} gives a constant $C>0$
+independent of $j,n$ such that, at $t=t_j$,
+\begin{equation}\label{eq:unif-j-widths}
+1\le s_n\le Z_n(y)\le 1+\frac{C t_j}{\sqrt{x_n}},\qquad 0\le C_n(y)\le \delta_n:=M_n-s_n\le \frac{C t_j^{-1/4}}{x_n}\le\frac{1}{2},\qquad a_n\ge b_* t_j^2,
+\end{equation}
+and in particular $s_0 = a_0/(\pi t_j) \ge (b_*/\pi)t_j$.
+
+Step 1 (Scalar comparison and fixed-$n$ limits). Since $s_n\le Z_n(y)\le s_n+\delta_n$, we have
+\[
+\begin{aligned}
+\frac{1}{1+\delta_n/s_n}\frac{\omega_n s_n}{(\omega_n s_n)^2+y^2}
+ &\le \frac{\omega_n Z_n(y)}{(\omega_n Z_n(y))^2+y^2}\\
+ &\le \bigl(1+\frac{\delta_n}{s_n}\bigr)\frac{\omega_n s_n}{(\omega_n s_n)^2+y^2}.
+\end{aligned}
+\]
+Integrating with the density-of-states weight gives
+\[
+\frac{J(a_n)}{1+\delta_n/s_n}\le G_n\le \left(1+\frac{\delta_n}{s_n}\right)J(a_n).
+\]
+By Lemma~\ref{lem:J-integral} and $a_n\le \pi t_j x_n(1+C t_j/\sqrt{x_n})$, for $t_j\ge 1$ we obtain $G_n/t_j \le C_1[\sqrt{x_n/t_j}+x_n^{1/4}]\le 2\sqrt{2}\,C_1\sqrt{n+1}$ uniformly in $n\ge 0$ and large $j$.
+Now multiply \eqref{eq:normal-map} at $t=t_j$ by $\omega_n/t_j^2$ for a fixed $n\in\N$:
+\[
+\frac{\omega_n Z_n(x)}{t_j^2} = \frac{\omega_n}{t_j^2} + \frac{\omega_n C_n(x)}{t_j^2} + \bigl[F_0(t_j)-F_{2n+1}(t_j)\bigr]\frac{G_n}{t_j} + \sum_{q\ne n}\bigl[F_{|n-q|}(t_j)-F_{n+q+1}(t_j)\bigr]\frac{G_q}{t_j}.
+\]
+By \eqref{eq:unif-j-widths}, $\omega_n/t_j^2\to 0$, $\omega_n C_n(x)/t_j^2\le \pi C t_j^{-5/4}\to 0$, and $F_{2n+1}(t_j)\le C_0\epsilon_j\to 0$, while for $q\ne n$,
+\[
+\sum_{q\ne n}\bigl|F_{|n-q|}(t_j)-F_{n+q+1}(t_j)\bigr|\frac{G_q}{t_j} \le 4\sqrt{2}\,C_0 C_1 \epsilon_j \sum_{l=1}^\infty \frac{\sqrt{n+l+1}}{l^2} = O_n(\epsilon_j)\to 0.
+\]
+From $a_n/t_j^2\ge b_*>0$, $a_n/t_j^2\le \pi x_n(t_j^{-1}+C/\sqrt{x_n})\le C_n'$, and $\delta_n/s_n\le \delta_n\to 0$, every subsequential limit $u$ of $a_n/t_j^2$ is strictly positive and satisfies $u = S\cdot \pi D\sqrt{u/2}$, whose unique positive root is $u=A_S=\pi^2 D^2 S^2/2$. This proves \eqref{eq:an-Gn-limit}, and since $G_0/t_j\to \pi D\sqrt{A_S/2}>0$, $G_n/G_0\le C'(1+\sqrt{n+1})$ uniformly for large $j$.
+
+Step 2 ($n=0$ normal telescoping and $R_j$). Put $\Delta_m:=F_m(t_j)-F_{m+1}(t_j)$ for $m\ge 1$. By (H1), $\Delta_m\ge 0$, $\sum_{m=1}^\infty\Delta_m = F_1(t_j)=\epsilon_j$, and $\Delta_m/\epsilon_j\le C_\Delta/m^3$. Because $G_m/G_0\to 1$ for each fixed $m$ and $(1+\sqrt{m+1})/m^3$ is summable, dominated convergence gives
+\begin{equation}\label{eq:telescoped-sum}
+\sum_{m=1}^\infty \Delta_m\frac{G_m}{G_0} = \epsilon_j\bigl(1+o(1)\bigr).
+\end{equation}
+In \eqref{eq:normal-map} at $n=0$, $|0-q|=q$ and $0+q+1=q+1$, so the $q=0$ term has coefficient $F_0-F_1=S-\epsilon_j$ and each $q\ge 1$ term has coefficient $\Delta_q$. Factoring out $s_0$ and $R_j=S t_j I_0$ gives, for a.e.\ $x\ge -E$,
+\begin{equation}\label{eq:n0-identity}
+\frac{Z_0(x)}{s_0} = \frac{1}{s_0}+\frac{C_0(x)}{s_0} + \left(\frac{G_0}{a_0 I_0}\right) R_j\left[\frac{S-\epsilon_j}{S}+\frac{1}{S}\sum_{m=1}^\infty \Delta_m\frac{G_m}{G_0}\right].
+\end{equation}
+Now $0\le G_0-a_0 I_0 = \int_{-E}^\infty \rho(y)\frac{\omega_0(Z_0(y)-s_0)}{(\omega_0 Z_0(y))^2+y^2}\dd y \le \omega_0\delta_0 I_0 = a_0(\delta_0/s_0) I_0$, so $G_0/(a_0 I_0) = 1+O(\delta_0/s_0)$. By \eqref{eq:unif-j-widths} and (H2), $1/s_0=O(t_j^{-1})=o(\epsilon_j)$, $C_0(x)/s_0\le \delta_0/s_0=O(t_j^{-5/4})=o(\epsilon_j)$, and $Z_0(x)/s_0=1+O(t_j^{-5/4})=1+o(\epsilon_j)$, while by \eqref{eq:telescoped-sum} the bracket in \eqref{eq:n0-identity} equals $1+o(\epsilon_j)$. Solving \eqref{eq:n0-identity} yields $R_j = 1+o(\epsilon_j)$, completing (a).
+
+Step 3 (Rayleigh witness). Let $v\in\mathcal{H}_{t_j}$ have $v_0(y)=1$ and $v_n(y)=0$ for $n\ge1$, so $\|v\|_{\mathcal{H}_{t_j}}^2=I_0<\infty$. Use \eqref{eq:Sl-bounds} and Lemma~\ref{lem:coulomb-rad}(ii) at actual width $\omega_0 Z_0(y)\ge a_0\ge b_*t_j^2$. The magnitude of the contribution of both Coulomb folds to the Rayleigh quotient is bounded by
+\[
+\frac{2 t_j}{I_0}\int_{-E}^\infty \rho(x)d_0(x)\left(\int_{-E}^\infty \rho(y)\frac{A(k(x),p(y))}{(\omega_0 Z_0(y))^2+y^2}\dd y\right)\dd x \le 2 t_j \cdot \frac{4\sqrt{2}\,H}{\epsilon_b\sqrt{a}}(b_* t_j^2)^{-3/2} = O(t_j^{-2}) = o(\epsilon_j),
+\]
+using (H2) ($t_j^{-1}=o(\epsilon_j)$ implies $t_j^{-2}=o(\epsilon_j)$). Meanwhile the phonon contribution is
+\[
+\bigl[F_0(t_j)+F_1(t_j)\bigr] t_j I_0 = \left(1+\frac{\epsilon_j}{S}\right) R_j = 1+\frac{\epsilon_j}{S}+o(\epsilon_j).
+\]
+Hence $\sup\operatorname{spec}(\mathcal{L}_{t_j})\ge \langle v,\mathcal{L}_{t_j} v\rangle_{\mathcal{H}_{t_j}}/\|v\|_{\mathcal{H}_{t_j}}^2 = 1+\epsilon_j/S+o(\epsilon_j)>1$ for all sufficiently large $j$, proving (b).
+
+Step 4 (Crossing and $X$-regularity). Fix a sufficiently large $j$ and keep its phonon list and envelope fixed on $[t_j,T_j]$, with $T_j=2\max(t_j,t_{0,j})$. Hypothesis (H1) lets Lemma~\ref{lem:hilbert-reg}(ii) give continuity of the top spectral value on this interval. At $t_j$ it is above $1$ by (b). At $T_j>t_{0,j}$ the estimate \eqref{eq:schur-contraction} gives $(|K_{T_j}|h)_n/h_n\le1-\Delta(T_j)<1$, so Lemma~\ref{lem:hilbert-reg}(iii) bounds the Hilbert-space norm strictly below $1$. By continuity, the top spectral value is $1$ at some $t\in(t_j,T_j)$. This is a nonzero spectral value of a compact self-adjoint operator, hence an eigenvalue. Lemma~\ref{lem:hilbert-reg}(iv) puts its eigenfunction in $X$, giving $k_B T_{\mathrm{lin}}(j)\ge t>t_j$.
+\end{proof}
+
+\section{Main Onset-Escape Theorems}\label{sec:main-theorems}
+
+\begin{theorem}[Single positive fast-mode escape]\label{thm:single-escape}
+Fix an arbitrary energy scale $e>0$ and an energy-independent positive phonon strength $\lambda=\Lambda>0$ under Assumptions~\ref{assump:A1}--\ref{assump:A4}. For each integer $j\ge 1$, consider the single-mode spectrum
+\[
+\mathcal{P}=\{(\Lambda,\Omega_j)\},\qquad \mathcal{N}=\emptyset,\qquad \Omega_j=e j^3.
+\]
+Then:
+\begin{enumerate}
+\item[(i)] For every fixed $j\ge 1$, the individual onset temperature is finite: $k_B T_{\mathrm{lin}}(j)\le t_{0,j}<\infty$.
+\item[(ii)] For all sufficiently large $j$, the exact bounded-gap equation $K_t\phi=\phi$ on the free-initialized $N_1$ normal branch has a nonzero solution $\phi\in X$ at some $t\in(e j^4, 2\max(e j^4,t_{0,j}))$. In particular, $k_B T_{\mathrm{lin}}(j)>e j^4\to\infty$ as $j\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put $t_j=e j^4$, $\Lambda_{\mathrm{env}}=\Lambda$, and $\Omega_{\mathrm{env}}(j)=\Omega_j=e j^3$. The one-mode transfer $F_l(t)=\Lambda f_{\Omega_j}(l;t)$ gives the envelope and transfer bound by equality. For $t\ge\Omega_j$, $f_{\Omega_j}(2n+1;t)\le(1+4\pi^2)^{-1}$, so \eqref{eq:odd-floor} holds with $\delta=\Lambda\,4\pi^2/(1+4\pi^2)>0$, independent of $j$. Theorem~\ref{thm:high-t-ceiling} applies with $T_{\mathrm{env}}(j)=\max(\Omega_j,E_p,4a k_F^2/\pi)$, giving (i) for every $j\ge1$. For (H1) the envelope and floor hold on $[t_j,\infty)$ because $e\le\Omega_{\mathrm{env}}(j)\le t_j$, with $\Omega_{\min}=e$.
+
+For (ii), at $t=t_j=e j^4$ we have $\Omega_j/t_j=1/j$, so $S=\Lambda$, $\epsilon_j=F_1(t_j)=\frac{\Lambda}{1+(2\pi j)^2}\sim \frac{\Lambda}{4\pi^2 j^2}$, and $t_j^{-1}=e^{-1}j^{-4}=o(\epsilon_j)$ as $j\to\infty$. Writing $r=1/(2\pi j)$, for $l\ge 1$ we have $F_l(t_j)=\frac{\Lambda r^2}{r^2+l^2}\le \frac{\Lambda r^2}{l^2}\le 5\epsilon_j l^{-2}$ (since $\epsilon_j=\frac{\Lambda r^2}{r^2+1}\ge \frac{\Lambda r^2}{2}$ for $j\ge 1$) and
+\[
+F_l(t_j)-F_{l+1}(t_j) = \frac{\Lambda r^2(2l+1)}{(r^2+l^2)(r^2+(l+1)^2)}\le \frac{\Lambda r^2\cdot 3l}{l^4}\le \frac{6\epsilon_j}{l^3},
+\]
+verifying \eqref{eq:engine-tail}. Hence Lemma~\ref{lem:escape-engine} applies and yields $k_B T_{\mathrm{lin}}(j)>e j^4\to\infty$.
+\end{proof}
+
+\begin{theorem}[Co-scaled signed fast-mode escape under uniform dominance]\label{thm:coscaled-escape}
+Fix an energy scale $e>0$ under Assumptions~\ref{assump:A1}--\ref{assump:A4}. For each integer $j\ge 2$, take the signed spectrum
+\begin{equation}\label{eq:coscaled-mode-pair}
+\mathcal{P}=\{(1,\Omega_+(j))\},\quad \Omega_+(j)=e j^3,\qquad \mathcal{N}=\{(1/8,\Omega_-(j))\},\quad \Omega_-(j)=2e j^3.
+\end{equation}
+Then $\Lambda_+=1$, $\Lambda_-=1/8$, $S=7/8$, $\Lambda_++\Lambda_-=9/8$, $\kappa=1/4$, and $\eta=1/2$ are all fixed independently of $j$, and:
+\begin{enumerate}
+\item[(i)] For every fixed $j\ge 2$, $k_B T_{\mathrm{lin}}(j)\le t_{0,j}<\infty$.
+\item[(ii)] For all sufficiently large $j$, the exact bounded-gap equation $K_t\phi=\phi$ on the free-initialized $N_1$ normal branch has a nonzero solution $\phi\in X$ at some $t\in(e j^4,2\max(e j^4,t_{0,j}))$, so $k_B T_{\mathrm{lin}}(j)>e j^4\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For the pair in \eqref{eq:coscaled-mode-pair}, \eqref{eq:kappa-eta} gives $\kappa=(\Omega_+(j)/\Omega_-(j))^2=1/4$ and $\eta=1-(1/8)/(1/4)=1/2$. Take $\Lambda_{\mathrm{env}}=1$, $\Omega_{\mathrm{env}}(j)=\Omega_+(j)=e j^3$, and $T_{\mathrm{env}}(j)=\max(\Omega_-(j),E_p,4a k_F^2/\pi)$ in Theorem~\ref{thm:high-t-ceiling}:
+\begin{itemize}
+\item For all $t>0$ and $0\le a_0<b_0$: $0\le F_{a_0}(t)-F_{b_0}(t)\le f_{\Omega_+(j)}(a_0;t)-f_{\Omega_+(j)}(b_0;t)$ and $0\le F_l(t)\le f_{\Omega_+(j)}(l;t)$ for $l\ge 1$.
+\item For all $t\ge T_{\mathrm{env}}(j)\ge \Omega_-(j)$ and $n\ge 0$: Lemma~\ref{lem:signed-dom} gives $F_0(t)-F_{2n+1}(t)\ge \eta\bigl[1-f_{\Omega_+(j)}(2n+1;t)\bigr]\ge \frac{1}{2}\cdot\frac{4\pi^2}{1+4\pi^2}=:\delta>0$.
+\end{itemize}
+These estimates verify the hypotheses of Theorem~\ref{thm:high-t-ceiling}, giving (i).
+
+Now put $t_j=e j^4$. For $j\ge2$, $8e\le\Omega_{\mathrm{env}}(j)\le\Omega_-(j)\le t_j$, verifying the frequency bounds in (H1) with $\Omega_{\min}=8e$. Also $t_j\ge T_{\mathrm{env}}(j)$ for large $j$, so the envelope and floor hold on $[t_j,\infty)$. At $t=t_j$, put $x=\pi^2 j^2$:
+\[
+\epsilon_j := F_1(t_j) = \frac{1}{1+4x}-\frac{1/8}{1+x} = \frac{7+4x}{8(1+x)(1+4x)} > 0.
+\]
+Using $7+4x\ge 4x$, $1+x\le 2x$, and $1+4x\le 5x$ (since $x\ge 4\pi^2>1$), we get $\epsilon_j\ge \frac{4x}{8(2x)(5x)}=\frac{1}{20\pi^2 j^2}$ while $\epsilon_j\sim \frac{1}{8\pi^2 j^2}$ and $t_j^{-1}=e^{-1}j^{-4}=o(\epsilon_j)$. Moreover, for $l\ge 1$,
+\[
+\begin{aligned}
+0\le F_l(t_j)&\le F_l^+(t_j)\le \frac{1}{4\pi^2 j^2 l^2}
+ \le\frac{5\epsilon_j}{l^2},\\
+0\le F_l(t_j)-F_{l+1}(t_j)&\le F_l^+(t_j)-F_{l+1}^+(t_j)\\
+ &=\frac{4x(2l+1)}{(1+4x l^2)(1+4x(l+1)^2)}\\
+ &\le\frac{3}{4\pi^2 j^2 l^3}\le\frac{15\epsilon_j}{l^3},
+\end{aligned}
+\]
+since $2l+1\le 3l$ and $(1+4x l^2)(1+4x(l+1)^2)\ge 16x^2 l^4$. Thus (H1)--(H2) hold, and Lemma~\ref{lem:escape-engine} proves (ii).
+\end{proof}
+
+\begin{theorem}[Fixed-frequency negative modes with positive net strength]\label{thm:fixed-neg-escape}
+Under Assumptions~\ref{assump:A1}--\ref{assump:A4}, fix a positive strength $\lambda>0$, a nonempty finite list of fixed negative-mode frequencies $\Xi_r>0$ and magnitudes $\nu_r>0$ ($r=1,\dots,R$), and an energy scale $E_*>0$. Put $\nu=\sum_{r=1}^R \nu_r$ and $M_2=\sum_{r=1}^R \nu_r\Xi_r^2$, and assume the positive net-strength condition
+\begin{equation}\label{eq:S-pos}
+S := \lambda-\nu > 0.
+\end{equation}
+For integers $j\ge 1$, consider the spectrum $\mathcal{P}=\{(\lambda,\Omega_j)\}$, $\mathcal{N}=\{(\nu_r,\Xi_r)\}_{r=1}^R$, with $\Omega_j=E_* j^3$. Then:
+\begin{enumerate}
+\item[(i)] Although the uniform transfer-dominance parameter $\eta$ of Lemma~\ref{lem:signed-dom} tends to $-\infty$ as $j\to\infty$, for every sufficiently large $j$ the transfer satisfies direct positivity and the one-mode envelope on $[t_j,\infty)$, where $t_j:=E_* j^4$.
+\item[(ii)] For every sufficiently large $j$, the individual onset temperature is finite ($k_B T_{\mathrm{lin}}(j)\le t_{0,j}<\infty$ with $t_{0,j}$ from Theorem~\ref{thm:high-t-ceiling}), while the exact bounded-gap equation $K_t\phi=\phi$ has a nonzero solution $\phi\in X$ at some $t\in(t_j,2t_{0,j})$. Consequently $k_B T_{\mathrm{lin}}(j)>E_* j^4\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $c=2\pi$ and $t_j=E_*j^4$. For large $j$, $\Omega_j\ge\max_r\Xi_r$, so $\kappa=\min_r(\Xi_r/\Omega_j)^2=O(j^{-6})\to0$. Hence $\eta=1-\nu/(\kappa\lambda)\to-\infty$, and the sufficient dominance condition of Lemma~\ref{lem:signed-dom} does not apply. Instead, for $t\ge t_j$ and $l\ge1$, $\Omega_j/(ctl)\le1/(cj)<1$, so the Lorentzian formulas give
+\[
+\begin{aligned}
+f_{\Omega_j}(l;t)&\ge\frac{\Omega_j^2}{2c^2t^2l^2},\\
+f_{\Xi_r}(l;t)&\le\frac{\Xi_r^2}{c^2t^2l^2},\\
+f_{\Omega_j}(l;t)-f_{\Omega_j}(l+1;t)
+ &\ge\frac{\Omega_j^2(2l+1)}{4c^2t^2l^2(l+1)^2},\\
+f_{\Xi_r}(l;t)-f_{\Xi_r}(l+1;t)
+ &\le\frac{\Xi_r^2(2l+1)}{c^2t^2l^2(l+1)^2}.
+\end{aligned}
+\]
+Choose $j$ sufficiently large that $\lambda\Omega_j^2 > 4 M_2$ and $\lambda/(c^2 j^2)\le S/2$ (and $t_j\ge\max(\Omega_j,E_p,4a k_F^2/\pi)$). Then for all $t\ge t_j$ and all $l\ge 1$,
+\[
+F_l(t)\ge \frac{\lambda\Omega_j^2/2 - M_2}{c^2 t^2 l^2} > 0,\qquad F_l(t)-F_{l+1}(t)\ge \frac{(\lambda\Omega_j^2/4 - M_2)(2l+1)}{c^2 t^2 l^2(l+1)^2}>0.
+\]
+Moreover, $F_1(t)\le \lambda f_{\Omega_j}(1;t)\le \frac{\lambda}{c^2 j^2}\le \frac{S}{2}$, so for all $n\ge 0$ and $t\ge t_j$,
+\[
+F_0(t)-F_{2n+1}(t)\ge F_0(t)-F_1(t) = S-F_1(t)\ge \delta:=\frac{S}{2}>0.
+\]
+For $0<a_0<b_0$, subtracting the negative-mode terms (which are positive and decreasing) gives $0\le F_{a_0}(t)-F_{b_0}(t)\le \lambda[f_{\Omega_j}(a_0;t)-f_{\Omega_j}(b_0;t)]$, and for $a_0=0,b_0\ge 1$, $F_0(t)-F_{b_0}(t)=\lambda[1-f_{\Omega_j}(b_0;t)]-\sum_r \nu_r[1-f_{\Xi_r}(b_0;t)]\le \lambda[1-f_{\Omega_j}(b_0;t)]$. Also $0<F_l(t)\le \lambda f_{\Omega_j}(l;t)$ for all $l\ge 1$. Hence \eqref{eq:env-branch}, \eqref{eq:odd-floor}, and $|F_l(t)|\le\lambda f_{\Omega_j}(l;t)$ hold on $[t_j,\infty)$ with $\Lambda_{\mathrm{env}}=\lambda$, $\Omega_{\mathrm{env}}(j)=\Omega_j$, and $\delta=S/2>0$, proving (i).
+
+Here $\Omega_{\min}=E_*$ gives $0<E_*\le\Omega_{\mathrm{env}}(j)=E_*j^3\le t_j$, as required in (H1). By Theorem~\ref{thm:high-t-ceiling} with $T_{\mathrm{env}}(j)=t_j$, each sufficiently large $j$ has $k_B T_{\mathrm{lin}}(j)\le t_{0,j}<\infty$, and $t_{0,j}\ge t_j$ by \eqref{eq:schur-consts}. At $t=t_j$, put $r_j=\Omega_j/(c t_j)=1/(2\pi j)$:
+\[
+\epsilon_j := F_1(t_j) = \frac{\lambda}{1+4\pi^2 j^2} - O(t_j^{-2}) \sim \frac{\lambda}{4\pi^2 j^2} > 0,
+\]
+so $\epsilon_j\ge \lambda r_j^2/4$ for large $j$, $t_j^{-1}=O(j^{-4})=o(\epsilon_j)$, $0\le F_l(t_j)\le \lambda r_j^2/l^2\le 4\epsilon_j/l^2$, and
+\[
+0\le F_l(t_j)-F_{l+1}(t_j)\le \lambda\bigl[f_{\Omega_j}(l;t_j)-f_{\Omega_j}(l+1;t_j)\bigr] = \frac{\lambda r_j^2(2l+1)}{(r_j^2+l^2)(r_j^2+(l+1)^2)}\le \frac{12\epsilon_j}{l^3}.
+\]
+Thus Lemma~\ref{lem:escape-engine} applies and yields a nonzero solution $\phi\in X$ of $K_t\phi=\phi$ at some $t\in(t_j,2t_{0,j})$, so $k_B T_{\mathrm{lin}}(j)>t_j\to\infty$.
+\end{proof}
+
+\section{Continuum Results and Numerical Replays}\label{sec:replays}
+
+The float64 and 70-digit replays are numerical checks of finite arithmetic instances and finite-dimensional comparators. They are neither experimental measurements nor proofs of the continuum results.
+\begin{itemize}
+\item No finite matrix truncation or finite-grid quadrature captures the infinite band $[-E,\infty)$, the infinite Matsubara sum $\sum_{q\ge 0}$, the actual energy-dependent $N_1$ branch $Z_n(x)$, operator compactness on $\mathcal{H}_t$, Hardy-Littlewood-Sobolev regularity into $X$, or an eigenvalue-one crossing in $X$.
+\item Finite comparators (for example, $256$ Matsubara indices with energy-independent $Z_n$)
+and $70$-digit checks cover instances of the dominance bounds, the finite telescoping identity,
+and the cubic tail bound:
+\[
+\begin{aligned}
+\sum_{m=1}^M\Delta_m &= F_1-F_{M+1},\\
+\Delta_m/F_1 &\le C/m^3.
+\end{aligned}
+\]
+They also check instances of the phonon factor $1+F_1/S$ and the H\"older integrability exponents.
+These finite checks can flag sign or scaling errors.
+\item The existence, ceiling, compactness, continuity, regularity, and escape results rest on the mathematical proofs in Sections~\ref{sec:foundations} and~\ref{sec:main-theorems}.
+\end{itemize}
+
+\section{Limitations and Open Problems}\label{sec:limitations}
+
+Several important regimes lie outside the scope of Theorems~\ref{thm:single-escape}--\ref{thm:fixed-neg-escape}:
+\begin{enumerate}
+\item \emph{Nonpositive net strength ($S=\lambda-\sum_r\nu_r\le0$) with fixed-frequency negative modes.} The proof of Theorem~\ref{thm:fixed-neg-escape} uses $S>0$ for the positive odd floor and the $t_j^2$ width bound. It does not establish the normal scale or decide whether bounded-gap onset escape occurs when $S\le0$.
+\item \emph{Multiple moving positive modes or general signed distributions.} Theorem~\ref{thm:fixed-neg-escape} keeps a single moving positive mode and finitely many fixed negative modes; arbitrary signed mode distributions outside Lemma~\ref{lem:signed-dom} and \eqref{eq:S-pos} are not classified.
+\item \emph{Other normal fixed points.} By Assumption~\ref{assump:A2}, we study only the free-initialized branch $Z\in X_+$. Fixed points violating $Z\ge 1$ or lying outside $X$ are not classified.
+\item \emph{Unbounded gap spaces and discrete sparse-basis solvers.} Assumption~\ref{assump:A3} restricts onset to $X$. Moreover, no transfer of these continuum escape theorems to finite sparse-IR solver discretizations is claimed or proved.
+\item \emph{No material or experimental claims.} By Assumption~\ref{assump:A1} and the model definition, these results concern an idealized parabolic-band jellium model and imply no prediction or measurement for real materials.
+\end{enumerate}
+
+\section{Conclusion}\label{sec:conclusion}
+
+The exact no-fold full-band $N_1$ dynamically screened Eliashberg model admits unbounded linear-onset escape at fixed coupling strengths and fixed band and plasma parameters. Escape holds for a single positive mode (Theorem~\ref{thm:single-escape}), a co-scaled signed pair under uniform transfer dominance (Theorem~\ref{thm:coscaled-escape}), and a growing positive mode with finitely many fixed-frequency negative modes of smaller total strength (Theorem~\ref{thm:fixed-neg-escape}). All three results use the energy-dependent free-initialized normal branch and both screened Coulomb folds. The bounded-gap crossing for each spectrum covered by the escape results is compatible with its finite Schur ceiling; it is the onset across the family that has no uniform upper bound.
+
+\section*{Acknowledgments and disclosures}
+\noindent\textbf{Funding:} This work was supported by SuperMatics Inc., which employs the author and provided computing resources; no external grant was received.
+
+AI agents generated the proofs, code and drafts under D. Rens' direction, and separate AI
+agents carried out the independent reviews.
+
+This preprint has not been peer reviewed.
+
+\section*{Data and Code Availability}
+The three finite replay scripts and run receipts accompany the preprint in the software supplement, \url{https://doi.org/10.5281/zenodo.24694285}. The preprint DOI is \url{https://doi.org/10.5281/zenodo.24694271}. The replays use no external datasets or material measurements.
+
+\begin{thebibliography}{9}
+\bibitem{AllenDynes1975}
+P.~B. Allen and R.~C. Dynes,
+\emph{Transition temperature of strong-coupled superconductors reanalyzed},
+Phys.\ Rev.\ B \textbf{12} (1975), 905--922,
+\url{https://doi.org/10.1103/PhysRevB.12.905}.
+
+\bibitem{Carbotte1990}
+J.~P. Carbotte,
+\emph{Properties of boson-exchange superconductors},
+Rev.\ Mod.\ Phys.\ \textbf{62} (1990), 1027--1157,
+\url{https://doi.org/10.1103/RevModPhys.62.1027}.
+
+\bibitem{Takada1978}
+Y.~Takada,
+\emph{Plasmon mechanism of superconductivity in two- and three-dimensional electron systems},
+J.\ Phys.\ Soc.\ Jpn.\ \textbf{45} (1978), 786--794,
+\url{https://doi.org/10.1143/JPSJ.45.786}.
+
+\bibitem{RietschelSham1983}
+H.~Rietschel and L.~J. Sham,
+\emph{Role of electron Coulomb interaction in superconductivity},
+Phys.\ Rev.\ B \textbf{28} (1983), 5100--5108,
+\url{https://doi.org/10.1103/PhysRevB.28.5100}.
+
+\bibitem{GrabowskiSham1984}
+M.~Grabowski and L.~J. Sham,
+\emph{Superconductivity from nonphonon interactions},
+Phys.\ Rev.\ B \textbf{29} (1984), 6132--6142,
+\url{https://doi.org/10.1103/PhysRevB.29.6132}.
+
+\bibitem{Companion}
+D. Rens,
+\emph{A spectral limit for a dynamically screened pairing onset},
+preprint (2026), \url{https://doi.org/10.5281/zenodo.24694259}.
+\end{thebibliography}
+
+\end{document}

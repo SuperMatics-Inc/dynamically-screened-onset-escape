@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: Please cite the preprint and this software supplement.
+type: software
+title: Replay supplement for Unbounded Linear Onset Escape in a Dynamically Screened Full-Band Eliashberg Model with Fast Phonon Modes
+version: 1.0.0
+license: Apache-2.0
+authors:
+  - family-names: Rens
+    given-names: Davis
+    affiliation: SuperMatics Inc.
+    orcid: 'https://orcid.org/0000-0001-5839-5197'
+    alias: davrens101
+doi: 10.5281/zenodo.24694285
+url: https://supermatics.io/research/dynamically-screened-onset-escape
+repository-code: https://github.com/SuperMatics-Inc/dynamically-screened-onset-escape
+preferred-citation:
+  type: article
+  title: Unbounded Linear Onset Escape in a Dynamically Screened Full-Band Eliashberg Model with Fast Phonon Modes
+  authors:
+    - family-names: Rens
+      given-names: Davis
+      affiliation: SuperMatics Inc.
+      orcid: 'https://orcid.org/0000-0001-5839-5197'
+      alias: davrens101
+  doi: 10.5281/zenodo.24694271
+  year: 2026
+  version: 1.0.0
