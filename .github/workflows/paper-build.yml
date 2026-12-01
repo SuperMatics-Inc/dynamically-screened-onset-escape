@@ -1,0 +1,36 @@
+name: Paper build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: WtfJoke/setup-tectonic@v4.0.6
+        with:
+          tectonic-version: 0.17.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pymupdf==1.26.5
+      - name: Compile and check the paper
+        run: |
+          mkdir -p build
+          tectonic -X compile paper/main.tex --keep-logs --outdir build
+          if grep -E 'LaTeX Warning: Reference .* undefined|LaTeX Warning: There were undefined references|Overfull \\hbox|Underfull \\hbox' build/main.log; then
+            echo "LaTeX warnings violate the paper-build contract" >&2
+            exit 1
+          fi
+          python - <<'PY'
+          import pymupdf
+
+          document = pymupdf.open("build/main.pdf")
+          page_count = len(document)
+          print(f"PDF pages: {page_count}")
+          if page_count != 24:
+              raise SystemExit(f"expected 24 pages, got {page_count}")
+          PY

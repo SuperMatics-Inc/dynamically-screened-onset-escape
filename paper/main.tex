@@ -1,6 +1,8 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{float}
 \usepackage{url}
 \usepackage[hidelinks,pdfusetitle]{hyperref}
 \usepackage{graphicx}
@@ -11,7 +13,6 @@
 \newtheorem{corollary}{Corollary}
 \theoremstyle{definition}
 \newtheorem{assumption}{Assumption}
-\theoremstyle{remark}
 \newtheorem{remark}{Remark}
 
 \newcommand{\N}{\mathbb{N}_0}
@@ -37,83 +38,53 @@ The question is whether the bounded-gap linearized pairing onset can stay bounde
 
 For the exact full-band, dynamically screened continuum model studied here, the answer across three specified spectrum families is no: the bounded-gap linearized onset has no uniform upper bound across each family. Each fixed spectrum covered by these proofs still has a finite high-temperature ceiling. The arguments use the free-initialized, energy-dependent normal branch and retain both screened Coulomb folds. These are mathematical results for the stipulated model, not predictions or measurements for real materials.
 
-\begin{table}[t]
+Here $t=k_B T$ is temperature in energy units, $k_B$ is Boltzmann's constant, and $T_{\mathrm{lin}}$ denotes the bounded-gap linearized onset. The integer $j$ indexes a family of spectra; $e>0$ and $E_*>0$ are fixed energy scales; $\Omega_j$ is a moving phonon frequency; and $t_j$ is a test energy, not an onset temperature. Table~\ref{tab:overview} summarizes the results; Figure~\ref{fig:escape-schematic} sketches the proof mechanism, and Figure~\ref{fig:escape-scales} plots the exact formula scales. Their complete hypotheses are given in Table~\ref{tab:full-hypotheses} and the cited theorem statements.
+
+The formal assumptions A1--A4 and the full definition of the bounded-gap space $X$ are in Section~\ref{sec:model}; they fix the band and plasma parameters, specify the free-initialized $N_1$ normal branch, require bounded gap functions, and restrict the phonon spectrum to a finite energy-independent list. In a signed spectrum, $\mathcal{P}$ and $\mathcal{N}$ denote positive and negative modes, $\Lambda_+$ and $\Lambda_-$ are their total strengths in magnitude, and $S=\Lambda_+-\Lambda_-$ is the net strength. A positive mode has strength $\lambda_p>0$ and frequency $\Omega_p>0$; a negative mode has strength $-\nu_r<0$ and frequency $\Xi_r>0$ ($r=1,\ldots,R$). The co-scaled-pair margins $\kappa$ and $\eta$ measure uniform transfer dominance and are defined in Lemma~\ref{lem:signed-dom} (Appendix~\ref{sec:foundations}).
+The free-initialized $N_1$ branch is the normal-state sequence obtained by starting the iteration from the noninteracting widths $Z^{(0)}\equiv1$; $X$ consists of gap functions bounded uniformly over band energy and Matsubara index. In the pairing equation, $K_t$ is the linearized pairing operator at energy $t$, and $\phi$ is a gap function; a nonzero $\phi\in X$ satisfying $K_t\phi=\phi$ is the bounded-gap onset condition. $T_{\mathrm{lin}}(j)$ denotes the onset for the spectrum at index $j$, and $t_{0,j}$ is the finite upper-bound energy for a fixed-$j$ spectrum when the ceiling theorem applies.
+
+
+\begin{table}[H]
 \centering
 \small
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{p{.22\linewidth}p{.43\linewidth}p{.10\linewidth}p{.19\linewidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.43\linewidth}>{\raggedright\arraybackslash}p{.10\linewidth}>{\raggedright\arraybackslash}p{.19\linewidth}}
 \hline
-Result & Conditions and conclusion & Status & Location \\
+Result & Plain-language summary & Status & Full hypotheses \\
 \hline
-Single positive mode & Fixed $\Lambda>0$; $\Omega_j=e j^3$; $k_B T_{\mathrm{lin}}(j)>e j^4$ for sufficiently large $j$. & proved & Theorem~\ref{thm:single-escape}; proof in Appendix~\ref{sec:main-theorems} \\
-Co-scaled signed pair & Strengths $1,-1/8$ and frequencies $e j^3,2e j^3$; the same lower bound holds for sufficiently large $j$. & proved & Theorem~\ref{thm:coscaled-escape}; proof in Appendix~\ref{sec:main-theorems} \\
-Moving positive mode plus fixed negative modes & Positive net strength $S>0$; $\Omega_j=E_*j^3$; $k_B T_{\mathrm{lin}}(j)>E_*j^4$ for sufficiently large $j$. & proved & Theorem~\ref{thm:fixed-neg-escape}; proof in Appendix~\ref{sec:main-theorems} \\
-Ceiling for each covered spectrum & For each fixed covered spectrum, $k_B T_{\mathrm{lin}}(j)\le t_{0,j}<\infty$. & proved & Theorem~\ref{thm:high-t-ceiling}; Appendix~\ref{sec:foundations} \\
-Nonpositive net strength and more general signed spectra & These cases are not classified by the present results. & open & Appendix~\ref{sec:limitations} \\
+Single positive mode & Fixed positive coupling; one mode grows with the family index; every fixed member has a finite ceiling. & proved & Table~\ref{tab:full-hypotheses}; Theorem~\ref{thm:single-escape} \\
+Co-scaled signed pair & Specified positive and negative modes with uniform transfer dominance; the family starts at $j=2$. & proved & Table~\ref{tab:full-hypotheses}; Theorem~\ref{thm:coscaled-escape} \\
+Moving positive mode with fixed negative modes & The net strength is positive; uniform transfer dominance is not required. & proved & Table~\ref{tab:full-hypotheses}; Theorem~\ref{thm:fixed-neg-escape} \\
+Ceiling for each covered spectrum & Each fixed spectrum covered by the ceiling theorem has a finite high-temperature ceiling. & proved & Table~\ref{tab:full-hypotheses}; Theorem~\ref{thm:high-t-ceiling} \\
+Nonpositive net strength and broader signed spectra & These cases are not classified by the present results. & open & Section~\ref{sec:limitations} \\
 \hline
 \end{tabular}
-\caption{Results at a glance. The escape lower bounds apply only for sufficiently large family index $j$; they are not onset asymptotics.}
+\caption{Short results summary. Table~\ref{tab:full-hypotheses} and the cited theorems state the full hypotheses. Escape bounds hold only for sufficiently large family index; they are not onset asymptotics.}
 \label{tab:overview}
 \end{table}
 
 The proof compares two uses of the same phonon transfer at a test scale. In the normal-state equation, differences of neighboring transfers telescope and restore weight missing from the diagonal. In the pairing equation, transfers add and give a strict Rayleigh excess. Continuity and the finite high-temperature ceiling then yield a bounded-gap eigenfunction at a higher temperature. The full estimates are in Appendix~\ref{sec:foundations} and the family-specific proofs are in Appendix~\ref{sec:main-theorems}.
+
+Organization. Section~2 introduces the question and its scope; Section~3 defines the continuum model and assumptions A1--A4, followed by the formal statements of Theorems~1--3. Appendix~\ref{sec:foundations} gives the analytic foundations and ceiling theorem, Appendix~\ref{sec:main-theorems} proves the three escape theorems, Appendix~\ref{sec:replays} distinguishes finite replays from continuum results, and Appendix~\ref{sec:limitations} records limitations and open problems. The Conclusion is part of the main text, not an appendix; it was formerly Appendix~E.
 
 \begin{equation}\label{eq:scale-plot}
 \Omega_j=e j^3,\qquad t_j=e j^4.
 \end{equation}
 Here $t_j$ is the test scale in the theorems, not a computed onset temperature.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.88\textwidth]{figures/escape-schematic.pdf}
 \caption{Proof mechanism: neighboring-transfer differences restore normal-state weight, while pairing transfers add to a Rayleigh quotient above one; continuity and the finite ceiling give a crossing above the test scale. Source: \texttt{paper/main.tex}, Lemma~\ref{lem:escape-engine} and Theorems~\ref{thm:single-escape}--\ref{thm:fixed-neg-escape} (Appendix~\ref{sec:foundations} and Appendix~\ref{sec:main-theorems}). Schematic only, not a certificate or measurement; no simulation data.}
 \label{fig:escape-schematic}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.88\textwidth]{figures/escape-scales.pdf}
 \caption{Exact formula scales from Eq.~\eqref{eq:scale-plot}, with $e=1$ and $j=1,\ldots,12$. The onset bound $k_B T_{\mathrm{lin}}(j)>e j^4$ is asserted only for sufficiently large $j$; this is a finite-grid formula diagnostic, not a certificate or measurement, and it does not assert the bound at every plotted index. Source: \texttt{paper/main.tex}, Eq.~\eqref{eq:scale-plot}, corresponding to Theorem~\ref{thm:single-escape}.}
 \label{fig:escape-scales}
 \end{figure}
-
-\subsection{Headline theorem statements}
-
-\begin{theorem}[Single positive fast-mode escape]\label{thm:single-escape}
-Fix an arbitrary energy scale $e>0$ and an energy-independent positive phonon strength $\lambda=\Lambda>0$ under Assumptions~\ref{assump:A1}--\ref{assump:A4}. For each integer $j\ge 1$, consider the single-mode spectrum
-\[
-\mathcal{P}=\{(\Lambda,\Omega_j)\},\qquad \mathcal{N}=\emptyset,\qquad \Omega_j=e j^3.
-\]
-Then:
-\begin{enumerate}
-\item[(i)] For every fixed $j\ge 1$, the individual onset temperature is finite: $k_B T_{\mathrm{lin}}(j)\le t_{0,j}<\infty$.
-\item[(ii)] For all sufficiently large $j$, the exact bounded-gap equation $K_t\phi=\phi$ on the free-initialized $N_1$ normal branch has a nonzero solution $\phi\in X$ at some $t\in(e j^4, 2\max(e j^4,t_{0,j}))$. In particular, $k_B T_{\mathrm{lin}}(j)>e j^4\to\infty$ as $j\to\infty$.
-\end{enumerate}
-\end{theorem}
-\begin{theorem}[Co-scaled signed fast-mode escape under uniform dominance]\label{thm:coscaled-escape}
-Fix an energy scale $e>0$ under Assumptions~\ref{assump:A1}--\ref{assump:A4}. For each integer $j\ge 2$, take the signed spectrum
-\begin{equation}\label{eq:coscaled-mode-pair}
-\mathcal{P}=\{(1,\Omega_+(j))\},\quad \Omega_+(j)=e j^3,\qquad \mathcal{N}=\{(1/8,\Omega_-(j))\},\quad \Omega_-(j)=2e j^3.
-\end{equation}
-Then $\Lambda_+=1$, $\Lambda_-=1/8$, $S=7/8$, $\Lambda_++\Lambda_-=9/8$, $\kappa=1/4$, and $\eta=1/2$ are all fixed independently of $j$, and:
-\begin{enumerate}
-\item[(i)] For every fixed $j\ge 2$, $k_B T_{\mathrm{lin}}(j)\le t_{0,j}<\infty$.
-\item[(ii)] For all sufficiently large $j$, the exact bounded-gap equation $K_t\phi=\phi$ on the free-initialized $N_1$ normal branch has a nonzero solution $\phi\in X$ at some $t\in(e j^4,2\max(e j^4,t_{0,j}))$, so $k_B T_{\mathrm{lin}}(j)>e j^4\to\infty$.
-\end{enumerate}
-\end{theorem}
-\begin{theorem}[Fixed-frequency negative modes with positive net strength]\label{thm:fixed-neg-escape}
-Under Assumptions~\ref{assump:A1}--\ref{assump:A4}, fix a positive strength $\lambda>0$, a nonempty finite list of fixed negative-mode frequencies $\Xi_r>0$ and magnitudes $\nu_r>0$ ($r=1,\dots,R$), and an energy scale $E_*>0$. Put $\nu=\sum_{r=1}^R \nu_r$ and $M_2=\sum_{r=1}^R \nu_r\Xi_r^2$, and assume the positive net-strength condition
-\begin{equation}\label{eq:S-pos}
-S := \lambda-\nu > 0.
-\end{equation}
-For integers $j\ge 1$, consider the spectrum $\mathcal{P}=\{(\lambda,\Omega_j)\}$, $\mathcal{N}=\{(\nu_r,\Xi_r)\}_{r=1}^R$, with $\Omega_j=E_* j^3$. Then:
-\begin{enumerate}
-\item[(i)] Although the uniform transfer-dominance parameter $\eta$ of Lemma~\ref{lem:signed-dom} tends to $-\infty$ as $j\to\infty$, for every sufficiently large $j$ the transfer satisfies direct positivity and the one-mode envelope on $[t_j,\infty)$, where $t_j:=E_* j^4$.
-\item[(ii)] For every sufficiently large $j$, the individual onset temperature is finite ($k_B T_{\mathrm{lin}}(j)\le t_{0,j}<\infty$ with $t_{0,j}$ from Theorem~\ref{thm:high-t-ceiling}), while the exact bounded-gap equation $K_t\phi=\phi$ has a nonzero solution $\phi\in X$ at some $t\in(t_j,2t_{0,j})$. Consequently $k_B T_{\mathrm{lin}}(j)>E_* j^4\to\infty$.
-\end{enumerate}
-\end{theorem}
-\clearpage
-
 
 
 \section{Introduction}
@@ -136,9 +107,9 @@ Each fixed spectrum covered by these conclusions still admits a finite high-temp
 
 The same phonon transfer enters the normal-state and pairing equations with different signs. In the first normal-state row, differences of neighboring transfers recover weight missing from the diagonal. In the pairing equation, the transfers add. This difference allows pairing at arbitrarily high temperatures across a family, even though the onset for each spectrum in the family remains finite.
 
-At temperature energy $t_j\propto j^4$ and frequency $\Omega_j\propto j^3$, the first nonzero transfer $F_1(t_j)$ scales as $j^{-2}$. The true normal width $\omega_0 s_0$ is of order $t_j^2$, so the inverse renormalization $1/s_0$ is $O(j^{-4})$. The absolute variation $M_0-s_0$ of $Z_0$ across band energies is $O(j^{-1})$ and the relative variation $(M_0-s_0)/s_0$ is $O(j^{-5})$. The true-width Coulomb correction to the pairing trial quotient is $O(t_j^{-2})=O(j^{-8})$.
+At the test scale, which grows as $j^4$, while the moving phonon frequency grows as $j^3$, the first nonzero phonon-transfer coefficient scales as $j^{-2}$. The inverse normal-state renormalization is $O(j^{-4})$. Across band energies, the absolute variation in the lowest normal-state width is $O(j^{-1})$, and its relative variation is $O(j^{-5})$. The true-width Coulomb correction to the pairing trial quotient is $O(j^{-8})$.
 
-In the $n=0$ normal-state row, the odd-fold coefficients $(F_q-F_{q+1})_{q\ge 1}$ telescope to $F_1$. Since $G_m/G_0\to 1$ at each fixed $m$, dominated convergence restores the weight missing from the normal diagonal, giving $S t_j I_0=1+o(F_1)$. The $n=0$ pairing diagonal carries $F_0+F_1=S+F_1$, giving a Rayleigh quotient $1+F_1/S+o(F_1)>1$ on the $n=0$ trial vector. Compactness, continuity in temperature, the finite Schur ceiling, and Hardy-Littlewood-Sobolev regularity give a bounded-gap eigenfunction at a higher temperature.
+In the lowest-index normal-state equation, differences of adjacent frequency-transfer coefficients telescope, restoring weight missing from the normal diagonal to leading order. The pairing equation sums the same transfer terms, so its trial quotient lies strictly above one. Operator compactness, continuity in temperature, the finite high-temperature ceiling, and regularity yield a bounded-gap eigenfunction at a higher temperature.
 
 All theorems proved here are exact mathematical properties of the stipulated continuum model. They make no claims about real physical materials, experimental measurements, or finite sparse-basis solver discretizations.
 
@@ -263,9 +234,46 @@ Onset in \eqref{eq:Tlin-def} requires a nonzero solution $\phi\in X=\ell^\infty(
 At each family index $j$, the phonon spectrum consists of finitely many modes with energy-independent couplings $\lambda_p,-\nu_r$ and strictly positive frequencies.
 \end{assumption}
 \noindent\emph{Reason.} Energy-independent couplings isolate the frequency-scale and signed-coupling balance questions without introducing momentum-dependent vertex form factors.
+\subsection{Headline theorem statements}
 
-\clearpage
+\begin{theorem}[Single positive fast-mode escape]\label{thm:single-escape}
+Fix an arbitrary energy scale $e>0$ and an energy-independent positive phonon strength $\lambda=\Lambda>0$ under Assumptions~\ref{assump:A1}--\ref{assump:A4}. For each integer $j\ge 1$, consider the single-mode spectrum
+\[
+\mathcal{P}=\{(\Lambda,\Omega_j)\},\qquad \mathcal{N}=\emptyset,\qquad \Omega_j=e j^3.
+\]
+Then:
+\begin{enumerate}
+\item[(i)] For every fixed $j\ge 1$, the individual onset temperature is finite: $k_B T_{\mathrm{lin}}(j)\le t_{0,j}<\infty$.
+\item[(ii)] For all sufficiently large $j$, the exact bounded-gap equation $K_t\phi=\phi$ on the free-initialized $N_1$ normal branch has a nonzero solution $\phi\in X$ at some $t\in(e j^4, 2\max(e j^4,t_{0,j}))$. In particular, $k_B T_{\mathrm{lin}}(j)>e j^4\to\infty$ as $j\to\infty$.
+\end{enumerate}
+\end{theorem}
+\begin{theorem}[Co-scaled signed fast-mode escape under uniform dominance]\label{thm:coscaled-escape}
+Fix an energy scale $e>0$ under Assumptions~\ref{assump:A1}--\ref{assump:A4}. For each integer $j\ge 2$, take the signed spectrum
+\begin{equation}\label{eq:coscaled-mode-pair}
+\mathcal{P}=\{(1,\Omega_+(j))\},\quad \Omega_+(j)=e j^3,\qquad \mathcal{N}=\{(1/8,\Omega_-(j))\},\quad \Omega_-(j)=2e j^3.
+\end{equation}
+Then $\Lambda_+=1$, $\Lambda_-=1/8$, $S=7/8$, $\Lambda_++\Lambda_-=9/8$, $\kappa=1/4$, and $\eta=1/2$ are all fixed independently of $j$, and:
+\begin{enumerate}
+\item[(i)] For every fixed $j\ge 2$, $k_B T_{\mathrm{lin}}(j)\le t_{0,j}<\infty$.
+\item[(ii)] For all sufficiently large $j$, the exact bounded-gap equation $K_t\phi=\phi$ on the free-initialized $N_1$ normal branch has a nonzero solution $\phi\in X$ at some $t\in(e j^4,2\max(e j^4,t_{0,j}))$, so $k_B T_{\mathrm{lin}}(j)>e j^4\to\infty$.
+\end{enumerate}
+\end{theorem}
+\begin{theorem}[Fixed-frequency negative modes with positive net strength]\label{thm:fixed-neg-escape}
+Under Assumptions~\ref{assump:A1}--\ref{assump:A4}, fix a positive strength $\lambda>0$, a nonempty finite list of fixed negative-mode frequencies $\Xi_r>0$ and magnitudes $\nu_r>0$ ($r=1,\dots,R$), and an energy scale $E_*>0$. Put $\nu=\sum_{r=1}^R \nu_r$ and $M_2=\sum_{r=1}^R \nu_r\Xi_r^2$, and assume the positive net-strength condition
+\begin{equation}\label{eq:S-pos}
+S := \lambda-\nu > 0.
+\end{equation}
+For integers $j\ge 1$, consider the spectrum $\mathcal{P}=\{(\lambda,\Omega_j)\}$, $\mathcal{N}=\{(\nu_r,\Xi_r)\}_{r=1}^R$, with $\Omega_j=E_* j^3$. Then:
+\begin{enumerate}
+\item[(i)] Although the uniform transfer-dominance parameter $\eta$ of Lemma~\ref{lem:signed-dom} tends to $-\infty$ as $j\to\infty$, for every sufficiently large $j$ the transfer satisfies direct positivity and the one-mode envelope on $[t_j,\infty)$, where $t_j:=E_* j^4$.
+\item[(ii)] For every sufficiently large $j$, the individual onset temperature is finite ($k_B T_{\mathrm{lin}}(j)\le t_{0,j}<\infty$ with $t_{0,j}$ from Theorem~\ref{thm:high-t-ceiling}), while the exact bounded-gap equation $K_t\phi=\phi$ has a nonzero solution $\phi\in X$ at some $t\in(t_j,2t_{0,j})$. Consequently $k_B T_{\mathrm{lin}}(j)>E_* j^4\to\infty$.
+\end{enumerate}
+\end{theorem}
 
+
+\section{Conclusion}\label{sec:conclusion}
+
+The exact no-fold full-band $N_1$ dynamically screened Eliashberg model admits unbounded linear-onset escape at fixed coupling strengths and fixed band and plasma parameters. Escape holds for a single positive mode (Theorem~\ref{thm:single-escape}), a co-scaled signed pair under uniform transfer dominance (Theorem~\ref{thm:coscaled-escape}), and a growing positive mode with finitely many fixed-frequency negative modes of smaller total strength (Theorem~\ref{thm:fixed-neg-escape}). All three results use the energy-dependent free-initialized normal branch and both screened Coulomb folds. The bounded-gap crossing for each spectrum covered by the escape results is compatible with its finite Schur ceiling; it is the onset across the family that has no uniform upper bound.
 \appendix
 
 \section{Analytic Foundations}\label{sec:foundations}
@@ -564,6 +572,27 @@ Since $h_n\in[L^{-1/2},1]$, if $K_t\phi=\phi$ with $\phi\in X$, then
 $M:=\sup_n \operatorname{ess\,sup}_x |\phi_n(x)|/h_n <\infty$
 satisfies $M\le (1-\Delta(t))M$, forcing $M=0$ and hence $\phi=0$ in $X$.
 \end{proof}
+\noindent\textbf{Common assumptions for Theorems~1--3.} Assumptions~A1--A4 (Section~\ref{sec:model}) fix the finite positive constants $H,m,k_F,\epsilon_b,E_p,k_{\mathrm{TF}}$; specify the free-initialized $N_1$ normal branch as the limit in $X_+$ of $Z^{(0)}\equiv1$; require onset functions in the bounded-gap space $X=\ell^\infty(\N;L^\infty([-E,\infty)))$; and restrict each spectrum to a finite list of positive-frequency modes with energy-independent strengths.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.80\linewidth}}
+\hline
+Theorem & Full hypotheses and conclusion \\
+\hline
+Theorem~\ref{thm:single-escape} & Under A1--A4, fix an arbitrary energy scale $e>0$ and a positive energy-independent strength $\Lambda>0$. For each integer $j\ge1$, take $\mathcal{P}=\{(\Lambda,\Omega_j)\}$, $\mathcal{N}=\emptyset$, and $\Omega_j=e j^3$. Every fixed $j$ has a finite ceiling $k_B T_{\mathrm{lin}}(j)\le t_{0,j}<\infty$; for all sufficiently large $j$, $k_B T_{\mathrm{lin}}(j)>e j^4$. \\
+Theorem~\ref{thm:coscaled-escape} & Under A1--A4, fix $e>0$ and take integer $j\ge2$. The positive mode has strength $1$ and frequency $\Omega_+(j)=e j^3$; the negative mode has magnitude $1/8$ and frequency $\Omega_-(j)=2e j^3$. The fixed margins are $\kappa=1/4$, $\eta=1/2$, $S=7/8$, and $\Lambda_++\Lambda_-=9/8$. Every fixed $j$ has a finite ceiling; for all sufficiently large $j$, $k_B T_{\mathrm{lin}}(j)>e j^4$. \\
+Theorem~\ref{thm:fixed-neg-escape} & Under A1--A4, fix $\lambda>0$, $E_*>0$, and a nonempty finite list of fixed negative modes with $\nu_r>0$ and $\Xi_r>0$ for $r=1,\ldots,R$. Let $S=\lambda-\sum_{r=1}^R\nu_r>0$ and take integer $j\ge1$ with positive-mode frequency $\Omega_j=E_*j^3$. Uniform transfer dominance fails, with $\eta\to-\infty$ as $j\to\infty$. For every sufficiently large $j$, the ceiling is finite and $k_B T_{\mathrm{lin}}(j)>E_*j^4$. \\
+Theorem~\ref{thm:high-t-ceiling} & Under the continuum model assumptions, require $T_{\mathrm{env}}\ge\max(\Omega_{\mathrm{env}},E_p,4ak_F^2/\pi)$. For every $t\ge T_{\mathrm{env}}$, the envelope condition~\eqref{eq:env-branch} and odd floor~\eqref{eq:odd-floor} hold with fixed $\Lambda_{\mathrm{env}},\Omega_{\mathrm{env}},\delta>0$, and $|F_l(t)|\le\Lambda_{\mathrm{env}}f_{\Omega_{\mathrm{env}}}(l;t)$ for every integer $l\ge1$. If these hypotheses hold for all sufficiently large $t$, then $k_B T_{\mathrm{lin}}\le t_0<\infty$, with $t_0$ defined in Theorem~\ref{thm:high-t-ceiling}. \\
+\hline
+\end{tabular}
+\caption{Full hypotheses for the results summarized in Table~\ref{tab:overview}. The bounded-gap space and branch conditions in A1--A4 are expanded above; the numbered conditions in the ceiling row are displayed in Section~\ref{sec:foundations}.}
+\label{tab:full-hypotheses}
+\end{table}
+
+\vspace{\baselineskip}
 
 \subsection{Compact self-adjoint operator, norm continuity, and regularity}
 
@@ -733,7 +762,7 @@ Step 4 (Crossing and $X$-regularity). Fix a sufficiently large $j$ and keep its 
 \section{Proofs of the Main Onset-Escape Theorems}\label{sec:main-theorems}
 
 
-\begin{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:single-escape}]
 Put $t_j=e j^4$, $\Lambda_{\mathrm{env}}=\Lambda$, and $\Omega_{\mathrm{env}}(j)=\Omega_j=e j^3$. The one-mode transfer $F_l(t)=\Lambda f_{\Omega_j}(l;t)$ gives the envelope and transfer bound by equality. For $t\ge\Omega_j$, $f_{\Omega_j}(2n+1;t)\le(1+4\pi^2)^{-1}$, so \eqref{eq:odd-floor} holds with $\delta=\Lambda\,4\pi^2/(1+4\pi^2)>0$, independent of $j$. Theorem~\ref{thm:high-t-ceiling} applies with $T_{\mathrm{env}}(j)=\max(\Omega_j,E_p,4a k_F^2/\pi)$, giving (i) for every $j\ge1$. For (H1) the envelope and floor hold on $[t_j,\infty)$ because $e\le\Omega_{\mathrm{env}}(j)\le t_j$, with $\Omega_{\min}=e$.
 
 For (ii), at $t=t_j=e j^4$ we have $\Omega_j/t_j=1/j$, so $S=\Lambda$, $\epsilon_j=F_1(t_j)=\frac{\Lambda}{1+(2\pi j)^2}\sim \frac{\Lambda}{4\pi^2 j^2}$, and $t_j^{-1}=e^{-1}j^{-4}=o(\epsilon_j)$ as $j\to\infty$. Writing $r=1/(2\pi j)$, for $l\ge 1$ we have $F_l(t_j)=\frac{\Lambda r^2}{r^2+l^2}\le \frac{\Lambda r^2}{l^2}\le 5\epsilon_j l^{-2}$ (since $\epsilon_j=\frac{\Lambda r^2}{r^2+1}\ge \frac{\Lambda r^2}{2}$ for $j\ge 1$) and
@@ -744,7 +773,7 @@ verifying \eqref{eq:engine-tail}. Hence Lemma~\ref{lem:escape-engine} applies an
 \end{proof}
 
 
-\begin{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:coscaled-escape}]
 For the pair in \eqref{eq:coscaled-mode-pair}, \eqref{eq:kappa-eta} gives $\kappa=(\Omega_+(j)/\Omega_-(j))^2=1/4$ and $\eta=1-(1/8)/(1/4)=1/2$. Take $\Lambda_{\mathrm{env}}=1$, $\Omega_{\mathrm{env}}(j)=\Omega_+(j)=e j^3$, and $T_{\mathrm{env}}(j)=\max(\Omega_-(j),E_p,4a k_F^2/\pi)$ in Theorem~\ref{thm:high-t-ceiling}:
 \begin{itemize}
 \item For all $t>0$ and $0\le a_0<b_0$: $0\le F_{a_0}(t)-F_{b_0}(t)\le f_{\Omega_+(j)}(a_0;t)-f_{\Omega_+(j)}(b_0;t)$ and $0\le F_l(t)\le f_{\Omega_+(j)}(l;t)$ for $l\ge 1$.
@@ -770,7 +799,7 @@ since $2l+1\le 3l$ and $(1+4x l^2)(1+4x(l+1)^2)\ge 16x^2 l^4$. Thus (H1)--(H2) h
 \end{proof}
 
 
-\begin{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:fixed-neg-escape}]
 Set $c=2\pi$ and $t_j=E_*j^4$. For large $j$, $\Omega_j\ge\max_r\Xi_r$, so $\kappa=\min_r(\Xi_r/\Omega_j)^2=O(j^{-6})\to0$. Hence $\eta=1-\nu/(\kappa\lambda)\to-\infty$, and the sufficient dominance condition of Lemma~\ref{lem:signed-dom} does not apply. Instead, for $t\ge t_j$ and $l\ge1$, $\Omega_j/(ctl)\le1/(cj)<1$, so the Lorentzian formulas give
 \[
 \begin{aligned}
@@ -833,9 +862,6 @@ Several important regimes lie outside the scope of Theorems~\ref{thm:single-esca
 \item \emph{No material or experimental claims.} By Assumption~\ref{assump:A1} and the model definition, these results concern an idealized parabolic-band jellium model and imply no prediction or measurement for real materials.
 \end{enumerate}
 
-\section{Conclusion}\label{sec:conclusion}
-
-The exact no-fold full-band $N_1$ dynamically screened Eliashberg model admits unbounded linear-onset escape at fixed coupling strengths and fixed band and plasma parameters. Escape holds for a single positive mode (Theorem~\ref{thm:single-escape}), a co-scaled signed pair under uniform transfer dominance (Theorem~\ref{thm:coscaled-escape}), and a growing positive mode with finitely many fixed-frequency negative modes of smaller total strength (Theorem~\ref{thm:fixed-neg-escape}). All three results use the energy-dependent free-initialized normal branch and both screened Coulomb folds. The bounded-gap crossing for each spectrum covered by the escape results is compatible with its finite Schur ceiling; it is the onset across the family that has no uniform upper bound.
 
 \section*{Acknowledgments and disclosures}
 \noindent\textbf{Funding:} This work was supported by SuperMatics Inc., which employs the author and provided computing resources; no external grant was received.
