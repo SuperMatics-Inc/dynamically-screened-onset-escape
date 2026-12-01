@@ -10,7 +10,7 @@ For the three escape results, Assumptions A1--A4 fix the positive finite band an
 
 | Result | Conditions and scope | Status |
 | --- | --- | --- |
-| Single positive mode | A1--A4; fixed $\Lambda>0$ and arbitrary $e>0$; every integer $j\ge1$; $\mathcal{P}=\{(\Lambda,e j^3)\}$, $\mathcal{N}=\emptyset$. Each fixed $j$ has a finite ceiling; onset exceeds $e j^4$ only for sufficiently large $j. Full hypotheses: paper Table 2 / Theorem 1. | proved |
+| Single positive mode | A1--A4; fixed $\Lambda>0$ and arbitrary $e>0$; every integer $j\ge1$; $\mathcal{P}=\{(\Lambda,e j^3)\}$, $\mathcal{N}=\emptyset$. Each fixed $j$ has a finite ceiling; onset exceeds $e j^4$ only for sufficiently large $j$. Full hypotheses: paper Table 2 / Theorem 1. | proved |
 | Co-scaled signed pair | A1--A4; fixed $e>0$ and integer $j\ge2$; positive mode $(1,e j^3)$ and negative mode $(1/8,2e j^3)$. Margins fixed at $S=7/8$, $\Lambda_++\Lambda_-=9/8$, $\kappa=1/4$, $\eta=1/2$; each fixed $j$ has a finite ceiling, and onset exceeds $e j^4$ for sufficiently large $j$. Full hypotheses: paper Table 2 / Theorem 2. | proved |
 | Moving positive plus fixed negative modes | A1--A4; $\lambda>0$, $E_*>0$, integer $j\ge1$, and a nonempty finite fixed list with $\nu_r>0$, $\Xi_r>0$ for $r=1,\ldots,R$; $S=\lambda-\sum_r\nu_r>0$, with moving frequency $E_*j^3$. Uniform transfer dominance fails ($\eta\to-\infty$); sufficiently large $j$ have a finite ceiling and onset exceeds $E_*j^4$. Full hypotheses: paper Table 2 / Theorem 3. | proved |
 | High-temperature ceiling | For $T_{\mathrm{env}}\ge\max(\Omega_{\mathrm{env}},E_p,4ak_F^2/\pi)$, the envelope and odd-floor conditions hold for all $t\ge T_{\mathrm{env}}$ with fixed $\Lambda_{\mathrm{env}},\Omega_{\mathrm{env}},\delta>0$, and $|F_l(t)|\le\Lambda_{\mathrm{env}}f_{\Omega_{\mathrm{env}}}(l;t)$ for every integer $l\ge1$. If these conditions hold for all sufficiently large $t$, then $k_B T_{\mathrm{lin}}\le t_0<\infty$. Full hypotheses: paper Table 2 / Theorem 4. | proved |
@@ -19,7 +19,7 @@ For the three escape results, Assumptions A1--A4 fix the positive finite band an
 - Preprint: <https://doi.org/10.5281/zenodo.24694271>
 - Software supplement: <https://doi.org/10.5281/zenodo.24694285>
 - Research page: <https://supermatics.io/research/dynamically-screened-onset-escape>
-- Local PDF artifact: `paper/main.pdf` (24 pages; 282,888 bytes; SHA-256 `887e565c02eb103596e1e1662c986dbbdb8aa395265b0e1601225db31f2f969a`).
+- Local PDF artifact: `paper/main.pdf` (24 pages; 282,877 bytes; SHA-256 `b92043de148c2bfa040ee9fec4c25d1fc03d43a659dc7dcf0f79da1f2f8d4217`).
 
 The paper proves that the bounded-gap linearized onset has no uniform upper bound across three specified phonon-spectrum families at fixed band and plasma parameters: a single fast positive mode, a co-scaled signed pair under uniform dominance, and a growing positive mode with fixed-frequency negative modes of smaller total strength. Each fixed spectrum covered by the escape results has a finite high-temperature ceiling. These are mathematical model results, not material predictions or measurements. Unlike [the spectral-limit preprint](https://doi.org/10.5281/zenodo.24694259), this work varies the phonons, not the band parameter.
 

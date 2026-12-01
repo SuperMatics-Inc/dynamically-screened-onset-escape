@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      SOURCE_DATE_EPOCH: "1795996800"
     steps:
       - uses: actions/checkout@v4
       - uses: WtfJoke/setup-tectonic@v4.0.6
