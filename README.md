@@ -2,6 +2,18 @@
 
 Davis Rens ([`davrens101`](https://github.com/davrens101)) · SuperMatics Inc. · [ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)
 
+The paper asks whether the bounded-gap linearized pairing onset can remain uniformly bounded when a positive phonon frequency grows while coupling strengths, band parameters, and plasma parameters stay fixed. For the exact full-band model with dynamic Coulomb screening, it proves no uniform upper bound across three specified phonon-spectrum families, while each fixed spectrum covered has a finite high-temperature ceiling. The result follows on the free-initialized normal branch and is a mathematical model result, not a material prediction or measurement.
+
+![Proof mechanism: the normal-state estimate, pairing test, and continuity argument.](paper/figures/escape-schematic.png)
+
+| Result | Conditions and scope | Status |
+| --- | --- | --- |
+| Single positive mode | Fixed strength; frequency $e j^3$; onset exceeds $e j^4$ for sufficiently large $j$. | proved |
+| Co-scaled signed pair | Strengths $1,-1/8$ and frequencies $e j^3,2e j^3$; same lower bound for sufficiently large $j$. | proved |
+| Moving positive plus fixed negative modes | Positive net strength; frequency $E_*j^3$; onset exceeds $E_*j^4$ for sufficiently large $j$. | proved |
+| Each covered fixed spectrum | Has a finite high-temperature ceiling. | proved |
+| Nonpositive net strength, general signed spectra | Not classified by these results. | open |
+
 - Preprint: <https://doi.org/10.5281/zenodo.24694271>
 - Software supplement: <https://doi.org/10.5281/zenodo.24694285>
 - Research page: <https://supermatics.io/research/dynamically-screened-onset-escape>
